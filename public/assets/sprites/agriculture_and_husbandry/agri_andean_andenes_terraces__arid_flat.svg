@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 112" width="128" height="112" data-anchor-x="64" data-anchor-y="78">
+<polygon points="64,103.6 115.2,78 115.2,71 64,96.6" fill="#73757A" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="64,52.4 115.2,78 115.2,71 64,45.4" fill="#595C61" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="12.8,71 64,45.4 115.2,71 64,96.6" fill="#5D8742" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="53.8,87.6 97.3,65.9 97.3,58.9 53.8,80.6" fill="#73757A" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="64,49.2 97.3,65.9 97.3,58.9 64,42.2" fill="#595C61" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="20.5,64 64,42.2 97.3,58.9 53.8,80.6" fill="#6D994F" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="44.8,72.3 80.6,54.4 80.6,47.4 44.8,65.3" fill="#73757A" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="64,46.1 80.6,54.4 80.6,47.4 64,39.1" fill="#595C61" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="28.2,57 64,39.1 80.6,47.4 44.8,65.3" fill="#7DAC5C" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<circle cx="88" cy="86" r="7" fill="none" stroke="#4C91A1" stroke-width="2.2"/><circle cx="88" cy="86" r="3" fill="#4C91A1"/>
+</svg>

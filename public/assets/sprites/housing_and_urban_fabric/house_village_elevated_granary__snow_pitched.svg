@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 112" width="128" height="112" data-anchor-x="64" data-anchor-y="78">
+<polygon points="64,83.5 87,72 87,56 64,67.5" fill="#C2A886" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="65.3,61.1 87,72 87,56 65.3,45.1" fill="#9A8162" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="42.2,56.6 65.3,45.1 87,56 64,67.5" fill="#D6BF9F" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="35.8,57.6 65.3,42.9 78.1,27.6 51.2,41" fill="#D6E2EC" stroke="#5A6B7C" stroke-width="0.9"/>
+<polygon points="51.2,41 78.1,27.6 93.4,57 64,71.7" fill="#F1F6FA" stroke="#7A8C9E" stroke-width="0.9"/>
+<polygon points="35.8,57.6 51.2,41 64,71.7" fill="#6E4F35" stroke="#2F261F" stroke-width="0.8"/>
+<polygon points="65.3,42.9 78.1,27.6 93.4,57" fill="#9BA8B4" stroke="#2F261F" stroke-width="0.8"/>
+<rect x="64.2" y="27.200000000000003" width="6" height="10" fill="#8C908E" stroke="#2E2E33" stroke-width="0.8"/>
+<ellipse cx="67.2" cy="24.200000000000003" rx="4" ry="2.2" fill="rgba(230,236,242,0.75)"/>
+<path d="M 51.2,41 L 78.1,27.6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

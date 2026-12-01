@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 112" width="128" height="112" data-anchor-x="64" data-anchor-y="78">
+<polygon points="56.3,94.6 89.6,78 89.6,64 56.3,80.6" fill="#A9523B" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="57.6,62 89.6,78 89.6,64 57.6,48" fill="#7D3B29" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="24.3,64.6 57.6,48 89.6,64 56.3,80.6" fill="#C4684F" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="94.7,81.8 102.4,78 102.4,40 94.7,43.8" fill="#B59B74" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="94.7,74.2 102.4,78 102.4,40 94.7,36.2" fill="#7D3B29" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="87,40 94.7,36.2 102.4,40 94.7,43.8" fill="#E6C465" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+</svg>

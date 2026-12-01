@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 112" width="128" height="112" data-anchor-x="64" data-anchor-y="78">
+<polygon points="64,95.9 99.8,78 99.8,46 64,63.9" fill="#E2D7C0" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="64,60.1 99.8,78 99.8,46 64,28.1" fill="#B3A790" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="28.2,46 64,28.1 99.8,46 64,63.9" fill="#F0E8D6" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/><polygon points="76.8,89.5 85.8,85 85.8,76 76.8,80.5" fill="#2F231A"/><polygon points="21.8,47 64,25.9 83.8,14.1 44.2,33.9" fill="#D6E2EC" stroke="#5A6B7C" stroke-width="0.9"/>
+<polygon points="44.2,33.9 83.8,14.1 106.2,47 64,68.1" fill="#F1F6FA" stroke="#7A8C9E" stroke-width="0.9"/>
+<polygon points="21.8,47 44.2,33.9 64,68.1" fill="#6B4D33" stroke="#2F261F" stroke-width="0.8"/>
+<polygon points="64,25.9 83.8,14.1 106.2,47" fill="#9BA8B4" stroke="#2F261F" stroke-width="0.8"/>
+<rect x="50.1" y="16.5" width="6" height="10" fill="#A29F96" stroke="#2E2E33" stroke-width="0.8"/>
+<ellipse cx="53.1" cy="13.5" rx="4" ry="2.2" fill="rgba(230,236,242,0.75)"/>
+<path d="M 44.2,33.9 L 83.8,14.1" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

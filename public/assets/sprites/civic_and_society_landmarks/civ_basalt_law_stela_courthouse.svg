@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 112" width="128" height="112" data-anchor-x="64" data-anchor-y="78">
+<polygon points="60.2,95.3 97.3,76.7 97.3,58.7 60.2,77.3" fill="#C7A579" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="62.7,59.4 97.3,76.7 97.3,58.7 62.7,41.4" fill="#9E7F57" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="25.6,60 62.7,41.4 97.3,58.7 60.2,77.3" fill="#DEC59C" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="60.2,78.6 99.8,58.7 99.8,55.7 60.2,75.6" fill="#C7A579" stroke="#5A452C" stroke-width="0.8"/>
+<polygon points="99.8,58.7 62.7,40.2 62.7,37.2 99.8,55.7" fill="#9D7D54" stroke="#5A452C" stroke-width="0.8"/>
+<polygon points="23,57 62.7,37.2 99.8,55.7 60.2,75.6" fill="#DEC59C" stroke="#7A5E3B" stroke-width="0.9"/>
+<polygon points="33.3,56.8 62.7,42.1 89.6,55.5 60.2,70.2" fill="#AD8C62" opacity="0.65"/>
+<polygon points="41,62.1 51.2,57 51.2,44 41,49.1" fill="#D5B588" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="41,51.9 51.2,57 51.2,44 41,38.9" fill="#A6885E" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="30.7,44 41,38.9 51.2,44 41,49.1" fill="#E3CA9E" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="84.5,93.4 93.4,88.9 93.4,66.9 84.5,71.4" fill="#2B2D33" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="84.5,84.4 93.4,88.9 93.4,66.9 84.5,62.4" fill="#1C1E22" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+<polygon points="75.5,66.9 84.5,62.4 93.4,66.9 84.5,71.4" fill="#3D4048" stroke="rgba(30,26,24,0.35)" stroke-width="0.9"/>
+</svg>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 112" width="128" height="112" data-anchor-x="64" data-anchor-y="78">
+<polygon points="40,84 54,66 74,64 88,82 64,92" fill="#4A823F" stroke="#2A2622" stroke-width="0.9"/>
+<polygon points="48,78 58,64 72,72 62,84" fill="#3A95A8"/>
+<path d="M74,64 Q82,56 76,50 M74,64 Q66,56 70,50" fill="none" stroke="#4A823F" stroke-width="2.2"/>
+</svg>

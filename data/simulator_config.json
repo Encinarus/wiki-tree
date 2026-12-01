@@ -1,0 +1,3252 @@
+{
+  "metadata": {
+    "title": "WikiTree: Multi-Society Ecological & World Simulator Configuration",
+    "version": "1.1.0",
+    "linked_tree": "data/tech_society_tree.json",
+    "description": "Procedural non-Earth biome/resource taxonomy, 6 contradiction-free starting archetypes, 10 anti-soft-lock functional capabilities, 71-node ecological affordances, closed-form simulation_equations, quiz_bank_schema, and anti-exploit multi-society interaction rules."
+  },
+  "resources": [
+    {
+      "id": "flint_chert",
+      "name": "Flint, Chert & Quartzite",
+      "category": "lithic_mineral",
+      "renewable": false,
+      "depletion_rate": 0.02,
+      "regen_rate": 0.0,
+      "tradeable": true,
+      "description": "Conchoidal-fracturing stone for Paleolithic choppers, bifaces, composite projectile points, and Neolithic sickles."
+    },
+    {
+      "id": "obsidian",
+      "name": "Volcanic Glass (Obsidian)",
+      "category": "lithic_mineral",
+      "renewable": false,
+      "depletion_rate": 0.015,
+      "regen_rate": 0.0,
+      "tradeable": true,
+      "description": "Razor-sharp volcanic glass localized to subduction arcs; prime catalyst for long-distance barter and Mesoamerican blade industries."
+    },
+    {
+      "id": "clay_beds",
+      "name": "Alluvial & Kaolin Clay Beds",
+      "category": "lithic_mineral",
+      "renewable": false,
+      "depletion_rate": 0.01,
+      "regen_rate": 0.003,
+      "tradeable": true,
+      "description": "Sedimentary clay deposits used for fired ceramics, accounting tokens, cuneiform tablets, bricks, urban sewer pipes, and furnace linings."
+    },
+    {
+      "id": "timber_forest",
+      "name": "Standing Timber & Fuelwood",
+      "category": "biomass_fuel",
+      "renewable": true,
+      "depletion_rate": 0.04,
+      "regen_rate": 0.025,
+      "tradeable": true,
+      "description": "Forest biomass for woodworking, watercraft hulls, housing beams, and high-heat charcoal metallurgy."
+    },
+    {
+      "id": "wild_cereals",
+      "name": "Wild Cereals (Wheat/Barley/Millet/Sorghum)",
+      "category": "wild_crop",
+      "renewable": true,
+      "depletion_rate": 0.05,
+      "regen_rate": 0.06,
+      "tradeable": true,
+      "description": "Storable annual grasses supporting broad-spectrum foraging, dryland/floodplain domestication, and state grain taxation."
+    },
+    {
+      "id": "wild_wetland_tubers",
+      "name": "Wetland & Highland Tubers (Taro/Yam/Potato)",
+      "category": "wild_crop",
+      "renewable": true,
+      "depletion_rate": 0.04,
+      "regen_rate": 0.07,
+      "tradeable": true,
+      "description": "Vegetatively propagated starch staples thriving in tropical forests, shallow wetlands, and high mountain puna."
+    },
+    {
+      "id": "wild_maize_squash",
+      "name": "Wild Teosinte-Maize & Squash Complex",
+      "category": "wild_crop",
+      "renewable": true,
+      "depletion_rate": 0.04,
+      "regen_rate": 0.06,
+      "tradeable": true,
+      "description": "High-yield polyculture complex enabling dense wetland chinampa agriculture and Mesoamerican urbanism without draft oxen."
+    },
+    {
+      "id": "draft_cattle_oxen",
+      "name": "Wild Aurochs / Draft Cattle & Oxen",
+      "category": "fauna",
+      "renewable": true,
+      "depletion_rate": 0.03,
+      "regen_rate": 0.04,
+      "tradeable": true,
+      "description": "Heavy traction fauna required for ard plowing and heavy wheeled carts; biogeographically absent on isolated continents and high puna."
+    },
+    {
+      "id": "herd_sheep_goat_camelid",
+      "name": "Wild Caprines & Highland Camelids",
+      "category": "fauna",
+      "renewable": true,
+      "depletion_rate": 0.03,
+      "regen_rate": 0.05,
+      "tradeable": true,
+      "description": "Agile milk, wool, and pack animals thriving in arid piedmonts, grassland steppes, and high mountain puna."
+    },
+    {
+      "id": "fiber_flax_cotton_silk",
+      "name": "Textile Fibers (Flax, Cotton, Mulberry-Silk)",
+      "category": "wild_crop",
+      "renewable": true,
+      "depletion_rate": 0.03,
+      "regen_rate": 0.06,
+      "tradeable": true,
+      "description": "Bast, seed-hair, and sericulture fibers enabling woven textiles, Andean quipu cordage, and plant-fiber papermaking."
+    },
+    {
+      "id": "copper_ore",
+      "name": "Native Copper & Sulfide/Oxide Ores",
+      "category": "metallurgy_ore",
+      "renewable": false,
+      "depletion_rate": 0.025,
+      "regen_rate": 0.0,
+      "tradeable": true,
+      "description": "Primary copper metal for alloying bronze and minting low-denomination coinage."
+    },
+    {
+      "id": "tin_ore",
+      "name": "Cassiterite Tin Ore",
+      "category": "metallurgy_ore",
+      "renewable": false,
+      "depletion_rate": 0.015,
+      "regen_rate": 0.0,
+      "tradeable": true,
+      "description": "Rare granite-belt ore (~10% alloy ratio) paired with copper for tin-bronze; primary catalyst for Era 3 trade bottlenecks."
+    },
+    {
+      "id": "iron_ore",
+      "name": "Hematite & Lateritic Iron Ore",
+      "category": "metallurgy_ore",
+      "renewable": false,
+      "depletion_rate": 0.02,
+      "regen_rate": 0.0,
+      "tradeable": true,
+      "description": "Widely distributed craton and tropical laterite ore powering direct African ironworking, bloomeries, cast-iron blast furnaces, and Wootz steel."
+    },
+    {
+      "id": "limestone_pozzolana",
+      "name": "Limestone, Gypsum & Volcanic Pozzolana",
+      "category": "lithic_mineral",
+      "renewable": false,
+      "depletion_rate": 0.015,
+      "regen_rate": 0.0,
+      "tradeable": true,
+      "description": "Ashlar building stone, plaster, glass flux, and hydraulic volcanic ash aggregate required for Roman-style underwater concrete."
+    },
+    {
+      "id": "magnetite",
+      "name": "Natural Lodestone (Magnetized Magnetite)",
+      "category": "lithic_mineral",
+      "renewable": false,
+      "depletion_rate": 0.005,
+      "regen_rate": 0.0,
+      "tradeable": true,
+      "description": "Naturally magnetized mineral enabling geomantic compass orientation and later open-ocean navigation."
+    },
+    {
+      "id": "navigable_waterway",
+      "name": "Navigable River & Canal Corridor",
+      "category": "hydrology_geography",
+      "renewable": true,
+      "depletion_rate": 0.01,
+      "regen_rate": 0.02,
+      "tradeable": false,
+      "description": "Low-gradient river or lake waterway lowering bulk freight friction by 80% and enabling flood-control hydraulics."
+    },
+    {
+      "id": "coastal_monsoon_sea",
+      "name": "Seasonal Monsoon & Coastal Sea Basin",
+      "category": "hydrology_geography",
+      "renewable": true,
+      "depletion_rate": 0.0,
+      "regen_rate": 1.0,
+      "tradeable": false,
+      "description": "Predictable reversing coastal wind corridor enabling round-trip blue-water sailing and intercontinental maritime trade."
+    },
+    {
+      "id": "subsurface_aquifer",
+      "name": "Deep Groundwater & Alluvial Aquifer",
+      "category": "hydrology_geography",
+      "renewable": true,
+      "depletion_rate": 0.03,
+      "regen_rate": 0.02,
+      "tradeable": false,
+      "description": "Subterranean groundwater recharged by mountain runoff; supports village wells, arid qanats, and coastal desert puquios."
+    },
+    {
+      "id": "salt_and_shells",
+      "name": "Evaporite Salt & Prestige Shells",
+      "category": "lithic_mineral",
+      "renewable": true,
+      "depletion_rate": 0.02,
+      "regen_rate": 0.015,
+      "tradeable": true,
+      "description": "Essential food preservative for sedentary diets, livestock health, and early commodity currency tokens."
+    }
+  ],
+  "biomes": [
+    {
+      "id": "river_floodplain",
+      "name": "Alluvial River Floodplain",
+      "elevation_band": "0 – 350 m (slope < 1.5 deg)",
+      "moisture_band": "0.45 – 0.85",
+      "temperature_band": "10 – 30 C mean (-2 to +20 C winter)",
+      "starting_viable": true,
+      "resource_probabilities": {
+        "navigable_waterway": {
+          "prob": 1.0,
+          "richness": "geography"
+        },
+        "clay_beds": {
+          "prob": 0.95,
+          "richness": "very_high"
+        },
+        "subsurface_aquifer": {
+          "prob": 0.85,
+          "richness": "high"
+        },
+        "wild_cereals": {
+          "prob": 0.8,
+          "richness": "high"
+        },
+        "wild_wetland_tubers": {
+          "prob": 0.7,
+          "richness": "high"
+        },
+        "fiber_flax_cotton_silk": {
+          "prob": 0.65,
+          "richness": "high"
+        },
+        "draft_cattle_oxen": {
+          "prob": 0.65,
+          "richness": "medium"
+        },
+        "timber_forest": {
+          "prob": 0.45,
+          "richness": "low"
+        },
+        "flint_chert": {
+          "prob": 0.4,
+          "richness": "low"
+        },
+        "wild_maize_squash": {
+          "prob": 0.35,
+          "richness": "medium"
+        },
+        "salt_and_shells": {
+          "prob": 0.3,
+          "richness": "medium"
+        },
+        "herd_sheep_goat_camelid": {
+          "prob": 0.25,
+          "richness": "low"
+        }
+      },
+      "isometric_palette_notes": "Dark alluvial silt loam (#4E4335), turquoise-ochre braided channels (#5A8B82), emerald reed fringes (#62944B), cream mud-crack banks (#C9B996)."
+    },
+    {
+      "id": "temperate_woodland",
+      "name": "Temperate Broadleaf & Mixed Woodland",
+      "elevation_band": "50 – 1200 m",
+      "moisture_band": "0.50 – 0.80",
+      "temperature_band": "6 – 18 C mean (-8 to +8 C winter)",
+      "starting_viable": true,
+      "resource_probabilities": {
+        "timber_forest": {
+          "prob": 0.95,
+          "richness": "very_high"
+        },
+        "flint_chert": {
+          "prob": 0.7,
+          "richness": "high"
+        },
+        "subsurface_aquifer": {
+          "prob": 0.65,
+          "richness": "medium"
+        },
+        "clay_beds": {
+          "prob": 0.6,
+          "richness": "medium"
+        },
+        "wild_cereals": {
+          "prob": 0.55,
+          "richness": "medium"
+        },
+        "draft_cattle_oxen": {
+          "prob": 0.55,
+          "richness": "medium"
+        },
+        "iron_ore": {
+          "prob": 0.45,
+          "richness": "medium"
+        },
+        "limestone_pozzolana": {
+          "prob": 0.45,
+          "richness": "medium"
+        },
+        "fiber_flax_cotton_silk": {
+          "prob": 0.45,
+          "richness": "medium"
+        },
+        "herd_sheep_goat_camelid": {
+          "prob": 0.35,
+          "richness": "medium"
+        },
+        "navigable_waterway": {
+          "prob": 0.35,
+          "richness": "geography"
+        },
+        "copper_ore": {
+          "prob": 0.22,
+          "richness": "medium"
+        },
+        "magnetite": {
+          "prob": 0.08,
+          "richness": "low"
+        },
+        "tin_ore": {
+          "prob": 0.06,
+          "richness": "low"
+        }
+      },
+      "isometric_palette_notes": "Mossy forest floor (#4C6B3C), layered oak/beech/pine canopies (#2F522B, #688A3F), autumn leaf accents (#9C6B32), grey limestone outcrops (#8C908E)."
+    },
+    {
+      "id": "arid_piedmont",
+      "name": "Arid Piedmont & Alluvial Foothills",
+      "elevation_band": "400 – 1800 m",
+      "moisture_band": "0.15 – 0.35",
+      "temperature_band": "12 – 24 C mean (-2 to +12 C winter)",
+      "starting_viable": true,
+      "resource_probabilities": {
+        "subsurface_aquifer": {
+          "prob": 0.9,
+          "richness": "high"
+        },
+        "herd_sheep_goat_camelid": {
+          "prob": 0.85,
+          "richness": "high"
+        },
+        "flint_chert": {
+          "prob": 0.75,
+          "richness": "high"
+        },
+        "wild_cereals": {
+          "prob": 0.7,
+          "richness": "medium"
+        },
+        "limestone_pozzolana": {
+          "prob": 0.65,
+          "richness": "high"
+        },
+        "copper_ore": {
+          "prob": 0.45,
+          "richness": "high"
+        },
+        "iron_ore": {
+          "prob": 0.35,
+          "richness": "medium"
+        },
+        "salt_and_shells": {
+          "prob": 0.35,
+          "richness": "medium"
+        },
+        "clay_beds": {
+          "prob": 0.3,
+          "richness": "low"
+        },
+        "obsidian": {
+          "prob": 0.25,
+          "richness": "medium"
+        },
+        "draft_cattle_oxen": {
+          "prob": 0.2,
+          "richness": "low"
+        },
+        "timber_forest": {
+          "prob": 0.15,
+          "richness": "low"
+        },
+        "magnetite": {
+          "prob": 0.12,
+          "richness": "low"
+        },
+        "tin_ore": {
+          "prob": 0.05,
+          "richness": "low"
+        }
+      },
+      "isometric_palette_notes": "Terracotta gravel fans (#B98B63), dry sage scrub tufts (#7D8052), striated limestone cliffs (#D0C3AE), dry wadis with qanat oasis greens."
+    },
+    {
+      "id": "grassland_steppe",
+      "name": "Temperate & Semiarid Grassland Steppe",
+      "elevation_band": "150 – 1400 m",
+      "moisture_band": "0.25 – 0.50",
+      "temperature_band": "4 – 18 C mean (-15 to +6 C winter)",
+      "starting_viable": true,
+      "resource_probabilities": {
+        "herd_sheep_goat_camelid": {
+          "prob": 0.9,
+          "richness": "very_high"
+        },
+        "draft_cattle_oxen": {
+          "prob": 0.7,
+          "richness": "high"
+        },
+        "wild_cereals": {
+          "prob": 0.65,
+          "richness": "medium"
+        },
+        "flint_chert": {
+          "prob": 0.5,
+          "richness": "medium"
+        },
+        "subsurface_aquifer": {
+          "prob": 0.5,
+          "richness": "medium"
+        },
+        "salt_and_shells": {
+          "prob": 0.4,
+          "richness": "medium"
+        },
+        "clay_beds": {
+          "prob": 0.35,
+          "richness": "medium"
+        },
+        "iron_ore": {
+          "prob": 0.25,
+          "richness": "medium"
+        },
+        "navigable_waterway": {
+          "prob": 0.2,
+          "richness": "geography"
+        },
+        "copper_ore": {
+          "prob": 0.18,
+          "richness": "medium"
+        },
+        "timber_forest": {
+          "prob": 0.12,
+          "richness": "low"
+        }
+      },
+      "isometric_palette_notes": "Golden-ochre feathergrass (#C2A65B), olive-sage sod (#7D874B), wind-carved loess bluffs (#D2BA8A), faint livestock trackways."
+    },
+    {
+      "id": "high_mountain_puna",
+      "name": "High Mountain Puna & Altiplano",
+      "elevation_band": "2600 – 4800 m",
+      "moisture_band": "0.25 – 0.60",
+      "temperature_band": "0 – 10 C mean (-12 to +2 C winter)",
+      "starting_viable": true,
+      "resource_probabilities": {
+        "herd_sheep_goat_camelid": {
+          "prob": 0.9,
+          "richness": "high"
+        },
+        "obsidian": {
+          "prob": 0.65,
+          "richness": "high"
+        },
+        "limestone_pozzolana": {
+          "prob": 0.6,
+          "richness": "high"
+        },
+        "copper_ore": {
+          "prob": 0.55,
+          "richness": "high"
+        },
+        "flint_chert": {
+          "prob": 0.55,
+          "richness": "medium"
+        },
+        "wild_wetland_tubers": {
+          "prob": 0.5,
+          "richness": "medium"
+        },
+        "salt_and_shells": {
+          "prob": 0.45,
+          "richness": "high"
+        },
+        "subsurface_aquifer": {
+          "prob": 0.45,
+          "richness": "medium"
+        },
+        "iron_ore": {
+          "prob": 0.3,
+          "richness": "medium"
+        },
+        "magnetite": {
+          "prob": 0.25,
+          "richness": "medium"
+        },
+        "tin_ore": {
+          "prob": 0.22,
+          "richness": "high"
+        },
+        "clay_beds": {
+          "prob": 0.05,
+          "richness": "low"
+        },
+        "timber_forest": {
+          "prob": 0.03,
+          "richness": "low"
+        }
+      },
+      "isometric_palette_notes": "Slate-grey basalt talus (#6B6E74), tawny bunchgrass (#A89458), white salar salt crusts (#EAE8E1), cobalt alpine tarns (#346B8C)."
+    },
+    {
+      "id": "shallow_lake_wetland",
+      "name": "Shallow Lake Basin & Marsh Wetland",
+      "elevation_band": "0 – 2400 m",
+      "moisture_band": "0.80 – 1.00",
+      "temperature_band": "8 – 26 C mean (-3 to +16 C winter)",
+      "starting_viable": true,
+      "resource_probabilities": {
+        "wild_wetland_tubers": {
+          "prob": 0.9,
+          "richness": "very_high"
+        },
+        "clay_beds": {
+          "prob": 0.9,
+          "richness": "high"
+        },
+        "subsurface_aquifer": {
+          "prob": 0.8,
+          "richness": "high"
+        },
+        "navigable_waterway": {
+          "prob": 0.75,
+          "richness": "geography"
+        },
+        "salt_and_shells": {
+          "prob": 0.7,
+          "richness": "high"
+        },
+        "fiber_flax_cotton_silk": {
+          "prob": 0.55,
+          "richness": "medium"
+        },
+        "wild_maize_squash": {
+          "prob": 0.5,
+          "richness": "high"
+        },
+        "wild_cereals": {
+          "prob": 0.45,
+          "richness": "medium"
+        },
+        "timber_forest": {
+          "prob": 0.35,
+          "richness": "low"
+        },
+        "flint_chert": {
+          "prob": 0.25,
+          "richness": "low"
+        },
+        "draft_cattle_oxen": {
+          "prob": 0.25,
+          "richness": "low"
+        },
+        "obsidian": {
+          "prob": 0.2,
+          "richness": "medium"
+        },
+        "limestone_pozzolana": {
+          "prob": 0.4,
+          "richness": "medium"
+        }
+      },
+      "isometric_palette_notes": "Jade-olive lake shallows (#4B7D6D), cattail emerald mats (#4A7C3A), dark humic chinampa muck (#353028), bright sky reflections."
+    },
+    {
+      "id": "tropical_forest",
+      "name": "Tropical Moist & Seasonal Forest",
+      "elevation_band": "0 – 1000 m",
+      "moisture_band": "0.75 – 1.00",
+      "temperature_band": "22 – 30 C mean (18 to 26 C winter)",
+      "starting_viable": true,
+      "resource_probabilities": {
+        "timber_forest": {
+          "prob": 1.0,
+          "richness": "very_high"
+        },
+        "wild_wetland_tubers": {
+          "prob": 0.8,
+          "richness": "high"
+        },
+        "iron_ore": {
+          "prob": 0.75,
+          "richness": "high"
+        },
+        "clay_beds": {
+          "prob": 0.7,
+          "richness": "high"
+        },
+        "subsurface_aquifer": {
+          "prob": 0.7,
+          "richness": "high"
+        },
+        "fiber_flax_cotton_silk": {
+          "prob": 0.55,
+          "richness": "medium"
+        },
+        "navigable_waterway": {
+          "prob": 0.55,
+          "richness": "geography"
+        },
+        "wild_maize_squash": {
+          "prob": 0.45,
+          "richness": "medium"
+        },
+        "flint_chert": {
+          "prob": 0.3,
+          "richness": "low"
+        },
+        "copper_ore": {
+          "prob": 0.15,
+          "richness": "low"
+        },
+        "draft_cattle_oxen": {
+          "prob": 0.08,
+          "richness": "low"
+        },
+        "tin_ore": {
+          "prob": 0.04,
+          "richness": "low"
+        },
+        "wild_cereals": {
+          "prob": 0.35,
+          "richness": "low"
+        }
+      },
+      "isometric_palette_notes": "Multi-tier deep canopy greens (#1E4D2B, #346E33), rust-red laterite paths (#99482F), humid light shafts, broad-leafed palms."
+    },
+    {
+      "id": "tropical_savanna",
+      "name": "Tropical Savanna & Dry Woodland",
+      "elevation_band": "100 – 1300 m",
+      "moisture_band": "0.35 – 0.65",
+      "temperature_band": "20 – 30 C mean (14 to 24 C winter)",
+      "starting_viable": true,
+      "resource_probabilities": {
+        "wild_cereals": {
+          "prob": 0.75,
+          "richness": "high"
+        },
+        "iron_ore": {
+          "prob": 0.65,
+          "richness": "high"
+        },
+        "herd_sheep_goat_camelid": {
+          "prob": 0.65,
+          "richness": "medium"
+        },
+        "flint_chert": {
+          "prob": 0.6,
+          "richness": "medium"
+        },
+        "timber_forest": {
+          "prob": 0.55,
+          "richness": "medium"
+        },
+        "subsurface_aquifer": {
+          "prob": 0.55,
+          "richness": "medium"
+        },
+        "draft_cattle_oxen": {
+          "prob": 0.5,
+          "richness": "medium"
+        },
+        "clay_beds": {
+          "prob": 0.5,
+          "richness": "medium"
+        },
+        "fiber_flax_cotton_silk": {
+          "prob": 0.5,
+          "richness": "medium"
+        },
+        "copper_ore": {
+          "prob": 0.25,
+          "richness": "medium"
+        },
+        "navigable_waterway": {
+          "prob": 0.25,
+          "richness": "geography"
+        },
+        "tin_ore": {
+          "prob": 0.03,
+          "richness": "low"
+        }
+      },
+      "isometric_palette_notes": "Ochre-gold savanna grass (#C79F46), umbrella acacias (#556B32), burnt-sienna ferricrete mounds (#9F4D30), seasonal channels."
+    },
+    {
+      "id": "coastal_archipelago",
+      "name": "Volcanic & Coral Coastal Archipelago",
+      "elevation_band": "0 – 800 m",
+      "moisture_band": "0.55 – 0.90",
+      "temperature_band": "16 – 28 C mean (10 to 22 C winter)",
+      "starting_viable": true,
+      "resource_probabilities": {
+        "coastal_monsoon_sea": {
+          "prob": 1.0,
+          "richness": "geography"
+        },
+        "salt_and_shells": {
+          "prob": 0.95,
+          "richness": "very_high"
+        },
+        "timber_forest": {
+          "prob": 0.75,
+          "richness": "medium"
+        },
+        "limestone_pozzolana": {
+          "prob": 0.7,
+          "richness": "high"
+        },
+        "wild_wetland_tubers": {
+          "prob": 0.6,
+          "richness": "medium"
+        },
+        "obsidian": {
+          "prob": 0.55,
+          "richness": "high"
+        },
+        "fiber_flax_cotton_silk": {
+          "prob": 0.45,
+          "richness": "medium"
+        },
+        "flint_chert": {
+          "prob": 0.3,
+          "richness": "low"
+        },
+        "copper_ore": {
+          "prob": 0.25,
+          "richness": "medium"
+        },
+        "herd_sheep_goat_camelid": {
+          "prob": 0.2,
+          "richness": "low"
+        },
+        "clay_beds": {
+          "prob": 0.15,
+          "richness": "low"
+        },
+        "iron_ore": {
+          "prob": 0.1,
+          "richness": "low"
+        },
+        "subsurface_aquifer": {
+          "prob": 0.6,
+          "richness": "low"
+        }
+      },
+      "isometric_palette_notes": "Turquoise reef shallows (#2EA6A4) to indigo sea (#1E3D66), coral sand (#EFE4C8), dark basalt cliffs (#48484D), olive coastal scrub (#5E7843)."
+    },
+    {
+      "id": "cold_tundra_boreal",
+      "name": "Cold Boreal Taiga & Permafrost Tundra",
+      "elevation_band": "0 – 1500 m",
+      "moisture_band": "0.30 – 0.65",
+      "temperature_band": "-12 – +4 C mean (-30 to -8 C winter)",
+      "starting_viable": false,
+      "resource_probabilities": {
+        "flint_chert": {
+          "prob": 0.6,
+          "richness": "medium"
+        },
+        "timber_forest": {
+          "prob": 0.55,
+          "richness": "medium"
+        },
+        "herd_sheep_goat_camelid": {
+          "prob": 0.5,
+          "richness": "medium"
+        },
+        "iron_ore": {
+          "prob": 0.45,
+          "richness": "high"
+        },
+        "navigable_waterway": {
+          "prob": 0.35,
+          "richness": "geography"
+        },
+        "copper_ore": {
+          "prob": 0.25,
+          "richness": "medium"
+        },
+        "magnetite": {
+          "prob": 0.2,
+          "richness": "medium"
+        },
+        "clay_beds": {
+          "prob": 0.2,
+          "richness": "low"
+        },
+        "tin_ore": {
+          "prob": 0.05,
+          "richness": "low"
+        }
+      },
+      "isometric_palette_notes": "Frosted lichen tundra (#8E9B87), snowdrift highlights (#EAEFF2), boreal spruce silhouettes (#243A32), pale icy river braids (#7CA0B2)."
+    },
+    {
+      "id": "hyper_arid_desert",
+      "name": "Hyper-Arid Erg & Rock Desert",
+      "elevation_band": "0 – 1500 m",
+      "moisture_band": "0.00 – 0.14",
+      "temperature_band": "18 – 34 C mean (+4 to +18 C winter)",
+      "starting_viable": false,
+      "resource_probabilities": {
+        "salt_and_shells": {
+          "prob": 0.7,
+          "richness": "very_high"
+        },
+        "flint_chert": {
+          "prob": 0.55,
+          "richness": "medium"
+        },
+        "limestone_pozzolana": {
+          "prob": 0.45,
+          "richness": "medium"
+        },
+        "subsurface_aquifer": {
+          "prob": 0.35,
+          "richness": "medium"
+        },
+        "copper_ore": {
+          "prob": 0.3,
+          "richness": "medium"
+        },
+        "magnetite": {
+          "prob": 0.15,
+          "richness": "low"
+        },
+        "herd_sheep_goat_camelid": {
+          "prob": 0.15,
+          "richness": "low"
+        },
+        "clay_beds": {
+          "prob": 0.05,
+          "richness": "low"
+        }
+      },
+      "isometric_palette_notes": "Apricot-ochre dunes (#DFA76C), dark hamada basalt pavement (#5C5249), white salt pans (#F2EFE9), emerald oasis palm specks (#477A3B)."
+    }
+  ],
+  "starting_archetypes": [
+    {
+      "id": "river_floodplain_cradle",
+      "name": "River Floodplain Cradle",
+      "primary_biome": "river_floodplain",
+      "adjacent_biomes": [
+        "arid_piedmont",
+        "grassland_steppe"
+      ],
+      "guaranteed_local_resources": [
+        "navigable_waterway",
+        "clay_beds",
+        "wild_cereals",
+        "fiber_flax_cotton_silk",
+        "draft_cattle_oxen",
+        "subsurface_aquifer",
+        "salt_and_shells",
+        "flint_chert",
+        "timber_forest"
+      ],
+      "absent_local_resources": [
+        "tin_ore",
+        "copper_ore",
+        "obsidian",
+        "magnetite"
+      ],
+      "thriving_tracks": [
+        "plant_domestication",
+        "pottery_ceramics",
+        "ox_drawn_plow",
+        "canal_irrigation",
+        "urban_grid_and_drainage",
+        "cuneiform_and_hieroglyphs",
+        "urban_sanitation_welfare_granaries"
+      ],
+      "trade_enabled_thriving_tracks": [
+        "oracle_bone_script",
+        "dujiangyan_chinese_agritech"
+      ],
+      "blocked_local_tracks": [
+        "bronze_metallurgy",
+        "african_iron_metallurgy",
+        "andean_terracing_puquios"
+      ],
+      "viability_guarantee": "Guarantees >= 2 flint_chert cobble bars, >= 30 riparian timber_forest units, and both copper_ore/tin_ore + iron_ore foothill trade partners within <= 80 km river corridor to unlock trade_enabled_thriving_tracks."
+    },
+    {
+      "id": "timber_poor_arid_piedmont",
+      "name": "Timber-Poor Arid Piedmont",
+      "primary_biome": "arid_piedmont",
+      "adjacent_biomes": [
+        "grassland_steppe",
+        "hyper_arid_desert"
+      ],
+      "guaranteed_local_resources": [
+        "subsurface_aquifer",
+        "herd_sheep_goat_camelid",
+        "wild_cereals",
+        "flint_chert",
+        "limestone_pozzolana",
+        "copper_ore"
+      ],
+      "absent_local_resources": [
+        "timber_forest",
+        "navigable_waterway",
+        "coastal_monsoon_sea",
+        "wild_wetland_tubers",
+        "tin_ore"
+      ],
+      "thriving_tracks": [
+        "broad_spectrum_and_storage",
+        "animal_domestication",
+        "pastoral_transhumance",
+        "wells_and_sanitation",
+        "qanat_underground_aqueducts",
+        "zoroastrian_ethics",
+        "imperial_roads_postal_relay"
+      ],
+      "trade_enabled_thriving_tracks": [
+        "standardized_coinage",
+        "persian_satrapy_governance"
+      ],
+      "blocked_local_tracks": [
+        "sail_and_river_shipping",
+        "iron_smelting",
+        "cast_iron_and_blast_furnace",
+        "polished_stone_woodworking"
+      ],
+      "viability_guarantee": "Provides scrub/dung fuel substitution for campfires and clay kilns; subsurface_aquifer recharge >= 0.025/tick supports qanat urban growth; guarantees a tin_ore caravan source within <= 120 km Era 3 overland reach for bronze_metallurgy -> standardized_coinage -> persian_satrapy_governance."
+    },
+    {
+      "id": "clay_poor_highland_puna",
+      "name": "Clay-Poor Highland Puna",
+      "primary_biome": "high_mountain_puna",
+      "adjacent_biomes": [
+        "arid_piedmont",
+        "shallow_lake_wetland"
+      ],
+      "guaranteed_local_resources": [
+        "herd_sheep_goat_camelid",
+        "wild_wetland_tubers",
+        "obsidian",
+        "copper_ore",
+        "tin_ore",
+        "limestone_pozzolana",
+        "salt_and_shells",
+        "flint_chert"
+      ],
+      "absent_local_resources": [
+        "clay_beds",
+        "timber_forest",
+        "draft_cattle_oxen",
+        "wild_cereals",
+        "navigable_waterway"
+      ],
+      "thriving_tracks": [
+        "bone_needles_clothing",
+        "weaving_and_sericulture",
+        "long_distance_barter",
+        "bronze_metallurgy",
+        "andean_quipu_and_ayllu",
+        "andean_terracing_puquios",
+        "imperial_roads_postal_relay"
+      ],
+      "trade_enabled_thriving_tracks": [],
+      "blocked_local_tracks": [
+        "pottery_ceramics",
+        "cuneiform_and_hieroglyphs",
+        "ox_drawn_plow",
+        "wheel_and_chariot",
+        "sail_and_river_shipping"
+      ],
+      "viability_guarantee": "Start elevation clamped <= 3750 m with >= 1 tuber lake pocket and stone/basketry food_preservation_capable path; camelid wool satisfies weaving/quipu without flax/cotton, and wind-drafted huayrachina furnaces smelt local Cu+Sn with llama dung/scrub."
+    },
+    {
+      "id": "no_draft_animal_lake_basin",
+      "name": "No-Draft-Animal Lake Basin",
+      "primary_biome": "shallow_lake_wetland",
+      "adjacent_biomes": [
+        "temperate_woodland",
+        "arid_piedmont"
+      ],
+      "guaranteed_local_resources": [
+        "wild_maize_squash",
+        "wild_wetland_tubers",
+        "clay_beds",
+        "obsidian",
+        "limestone_pozzolana",
+        "timber_forest",
+        "subsurface_aquifer",
+        "salt_and_shells",
+        "fiber_flax_cotton_silk",
+        "navigable_waterway"
+      ],
+      "absent_local_resources": [
+        "draft_cattle_oxen",
+        "herd_sheep_goat_camelid",
+        "tin_ore",
+        "iron_ore",
+        "coastal_monsoon_sea"
+      ],
+      "thriving_tracks": [
+        "plant_domestication",
+        "pottery_ceramics",
+        "long_distance_barter",
+        "canal_irrigation",
+        "chinampa_raised_fields",
+        "positional_decimal_zero",
+        "mesoamerican_calendrics_urbanism",
+        "urban_grid_and_drainage",
+        "libraries_academies_higher_learning"
+      ],
+      "trade_enabled_thriving_tracks": [],
+      "blocked_local_tracks": [
+        "ox_drawn_plow",
+        "wheel_and_chariot",
+        "oracle_bone_script",
+        "pastoral_transhumance",
+        "iron_smelting"
+      ],
+      "viability_guarantee": "High-yield maize-squash + wetland tuber polyculture and lake-canal irrigation meet Era 2-5 food thresholds without oxen; copper_ore spawns within <= 60 km hills."
+    },
+    {
+      "id": "tin_scarce_tropical_iron_forest",
+      "name": "Tin-Scarce Tropical Iron Forest",
+      "primary_biome": "tropical_forest",
+      "adjacent_biomes": [
+        "tropical_savanna",
+        "river_floodplain"
+      ],
+      "guaranteed_local_resources": [
+        "timber_forest",
+        "iron_ore",
+        "wild_wetland_tubers",
+        "wild_cereals",
+        "clay_beds",
+        "fiber_flax_cotton_silk",
+        "subsurface_aquifer",
+        "flint_chert"
+      ],
+      "absent_local_resources": [
+        "tin_ore",
+        "copper_ore",
+        "draft_cattle_oxen",
+        "obsidian",
+        "coastal_monsoon_sea"
+      ],
+      "thriving_tracks": [
+        "polished_stone_woodworking",
+        "plant_domestication",
+        "pottery_ceramics",
+        "african_iron_metallurgy",
+        "bloomery_wrought_iron",
+        "iron_weaponry_and_fortifications",
+        "wootz_crucible_steel",
+        "aksumite_kushite_african_trade_states"
+      ],
+      "trade_enabled_thriving_tracks": [],
+      "blocked_local_tracks": [
+        "bronze_metallurgy",
+        "ox_drawn_plow",
+        "wheel_and_chariot",
+        "bone_needles_clothing"
+      ],
+      "viability_guarantee": "Exposes stream-bank flint/quartz cobbles for Era 1 and pairs high iron_ore + hardwood timber_forest + kaolin clay_beds so Era 3 direct ironworking and Era 5 crucible steel trigger reliably."
+    },
+    {
+      "id": "coastal_archipelago",
+      "name": "Coastal & Monsoon Archipelago",
+      "primary_biome": "coastal_archipelago",
+      "adjacent_biomes": [
+        "temperate_woodland",
+        "arid_piedmont"
+      ],
+      "guaranteed_local_resources": [
+        "coastal_monsoon_sea",
+        "salt_and_shells",
+        "timber_forest",
+        "limestone_pozzolana",
+        "obsidian",
+        "fiber_flax_cotton_silk",
+        "wild_wetland_tubers",
+        "subsurface_aquifer",
+        "copper_ore"
+      ],
+      "absent_local_resources": [
+        "draft_cattle_oxen",
+        "clay_beds",
+        "tin_ore",
+        "iron_ore",
+        "navigable_waterway"
+      ],
+      "thriving_tracks": [
+        "broad_spectrum_and_storage",
+        "long_distance_barter",
+        "sail_and_river_shipping",
+        "alphabetic_writing",
+        "glassblowing",
+        "greek_presocratic_philosophy",
+        "classical_geometry_and_astronomy",
+        "roman_law_republic_democracy",
+        "roman_concrete_aqueducts",
+        "intercontinental_trade_networks"
+      ],
+      "trade_enabled_thriving_tracks": [
+        "standardized_coinage"
+      ],
+      "blocked_local_tracks": [
+        "ox_drawn_plow",
+        "wheel_and_chariot",
+        "dujiangyan_chinese_agritech",
+        "chinampa_raised_fields"
+      ],
+      "viability_guarantee": "Starting island >= 23 km2 with freshwater spring lens (subsurface_aquifer), volcanic copper_ore seam, and mainland tin/clay shore within <= 30 km sailing distance to supply imported_input for bronze_metallurgy -> standardized_coinage."
+    }
+  ],
+  "functional_capabilities": [
+    {
+      "id": "food_preservation_capable",
+      "name": "Food Preservation & Delayed-Return Storage",
+      "description": "Ability to store seasonal surpluses across lean months via pits, dried/salted caches, pottery, granaries, or state doles; prevents clayless Era 2 soft-locks.",
+      "satisfied_by_nodes": [
+        "broad_spectrum_and_storage",
+        "pottery_ceramics",
+        "permanent_housing_granaries",
+        "taxation_and_granaries",
+        "urban_sanitation_welfare_granaries"
+      ],
+      "era_relevance": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "id": "sedentary_agriculture_capable",
+      "name": "Surplus Food Production (Farming, Pastoral, or Hydraulics)",
+      "description": "Sustained caloric surplus supporting dense populations via crops, pastoral transhumance, plows, qanats, terraces, or chinampas.",
+      "satisfied_by_nodes": [
+        "plant_domestication",
+        "pastoral_transhumance",
+        "canal_irrigation",
+        "ox_drawn_plow",
+        "qanat_underground_aqueducts",
+        "dujiangyan_chinese_agritech",
+        "andean_terracing_puquios",
+        "chinampa_raised_fields"
+      ],
+      "era_relevance": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "craft_and_textile_capable",
+      "name": "Specialized Craft, Cordage & Tool Production",
+      "description": "Foundational craft mastery via tailored hides, woodworking, pottery, or textile/cordage weaving.",
+      "satisfied_by_nodes": [
+        "bone_needles_clothing",
+        "polished_stone_woodworking",
+        "pottery_ceramics",
+        "weaving_and_sericulture"
+      ],
+      "era_relevance": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "urban_water_capable",
+      "name": "Clean Water Supply & Urban Sanitation",
+      "description": "Mitigates density-driven waterborne disease through wells, covered brick drains, qanats, stone aqueducts, puquios, or public baths.",
+      "satisfied_by_nodes": [
+        "wells_and_sanitation",
+        "urban_grid_and_drainage",
+        "qanat_underground_aqueducts",
+        "roman_concrete_aqueducts",
+        "andean_terracing_puquios",
+        "urban_sanitation_welfare_granaries"
+      ],
+      "era_relevance": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "early_metallurgy_capable",
+      "name": "Early Metallurgy Entry (Bronze or Direct Iron)",
+      "description": "Satisfied by either copper-tin Bronze Metallurgy or Sub-Saharan Direct Iron Metallurgy so tinless regions advance to Era 3-4.",
+      "satisfied_by_nodes": [
+        "bronze_metallurgy",
+        "african_iron_metallurgy"
+      ],
+      "era_relevance": [
+        3
+      ]
+    },
+    {
+      "id": "iron_steel_capable",
+      "name": "Ferrous & High-Carbon Steel Metallurgy",
+      "description": "Satisfied by direct African iron, bloomery iron, blast-furnace cast iron, or Wootz crucible steel.",
+      "satisfied_by_nodes": [
+        "african_iron_metallurgy",
+        "iron_smelting",
+        "bloomery_wrought_iron",
+        "cast_iron_and_blast_furnace",
+        "wootz_crucible_steel"
+      ],
+      "era_relevance": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "recordkeeping_capable",
+      "name": "Accounting, Scripts & Mathematical Memory",
+      "description": "Administrative, calendrical, or literary recordkeeping via clay tokens, cuneiform, oracle bones, knotted quipus, alphabets, paper, or positional zero.",
+      "satisfied_by_nodes": [
+        "lunar_calendars_and_tokens",
+        "cuneiform_and_hieroglyphs",
+        "oracle_bone_script",
+        "andean_quipu_and_ayllu",
+        "alphabetic_writing",
+        "papermaking_writing_media",
+        "positional_decimal_zero"
+      ],
+      "era_relevance": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "civic_governance_capable",
+      "name": "Institutional Governance & Dispute Resolution",
+      "description": "Coordination of property, tribute, and justice from sedentism and councils through chiefdoms, ayllu reciprocity, codified law, and state taxation.",
+      "satisfied_by_nodes": [
+        "sedentism_and_property",
+        "village_councils",
+        "chiefdoms_and_specialization",
+        "andean_quipu_and_ayllu",
+        "codified_law",
+        "taxation_and_granaries"
+      ],
+      "era_relevance": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "axial_ethics_capable",
+      "name": "Universal Axial Ethics & Philosophy",
+      "description": "Intellectual and ethical legitimacy frameworks bridging into Classical governance and higher learning.",
+      "satisfied_by_nodes": [
+        "chinese_axial_philosophy",
+        "indian_axial_philosophy",
+        "zoroastrian_ethics",
+        "greek_presocratic_philosophy"
+      ],
+      "era_relevance": [
+        4
+      ]
+    },
+    {
+      "id": "imperial_statecraft_capable",
+      "name": "Classical Macro-Statecraft & Urban Order",
+      "description": "Cosmopolitan governance models spanning Persian satrapies, Greek/Roman law, Mauryan Dhamma, Han civil service, Aksumite ports, and Mesoamerican urbanism.",
+      "satisfied_by_nodes": [
+        "persian_satrapy_governance",
+        "roman_law_republic_democracy",
+        "mauryan_statecraft_ashoka_dhamma",
+        "imperial_civil_service_china",
+        "aksumite_kushite_african_trade_states",
+        "mesoamerican_calendrics_urbanism"
+      ],
+      "era_relevance": [
+        5
+      ]
+    }
+  ],
+  "node_affordances": {
+    "stone_tools_oldowan_acheulean": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "flint_chert": 0.7,
+        "obsidian": 0.6,
+        "tropical_savanna": 0.6,
+        "river_floodplain": 0.5,
+        "arid_piedmont": 0.4,
+        "hyper_arid_desert": -0.4
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Where flint or obsidian are absent, bands knap local river cobbles, quartz, basalt, or hardened bone and bamboo."
+    },
+    "controlled_fire": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "timber_forest": 0.8,
+        "temperate_woodland": 0.7,
+        "tropical_savanna": 0.5,
+        "cold_tundra_boreal": 0.3,
+        "hyper_arid_desert": -0.6
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Treeless steppe and tundra bands burn dried herbivore dung, turf peat, bone fat, or coastal driftwood instead of forest timber."
+    },
+    "language_and_kinship": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "tropical_savanna": 0.4,
+        "river_floodplain": 0.4,
+        "coastal_archipelago": 0.3
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Symbolic kinship networks rely on oral tradition and local pigments or shells rather than specific mineral inputs."
+    },
+    "band_reciprocity": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "grassland_steppe": 0.6,
+        "tropical_savanna": 0.6,
+        "cold_tundra_boreal": 0.5,
+        "coastal_archipelago": 0.2
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Where big game is scarce, bands pool high-variance marine catches, seasonal nut masts, or shellfish harvests instead."
+    },
+    "composite_projectiles": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "flint_chert": 0.6,
+        "obsidian": 0.6,
+        "timber_forest": 0.5,
+        "tropical_savanna": 0.5,
+        "grassland_steppe": 0.5,
+        "hyper_arid_desert": -0.5
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "In treeless tundra or islands, hunters craft composite harpoons and darts from driftwood, antler, bone, and reed shafts."
+    },
+    "bone_needles_clothing": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "cold_tundra_boreal": 0.9,
+        "high_mountain_puna": 0.8,
+        "grassland_steppe": 0.5,
+        "temperate_woodland": 0.4,
+        "tropical_forest": -1.0,
+        "tropical_savanna": -1.0
+      },
+      "provides_capabilities": [
+        "craft_and_textile_capable"
+      ],
+      "requires_capabilities": [],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Warm-climate bands substitute bark-cloth beaters or woven palm-fiber wraps using hardwood and fish-bone awls instead of fur parkas."
+    },
+    "cave_art_and_ritual": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "arid_piedmont": 0.4,
+        "temperate_woodland": 0.4,
+        "tropical_forest": 0.3,
+        "coastal_archipelago": 0.3,
+        "salt_and_shells": 0.3
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Regions lacking limestone caves express ritual art through open-air rock engravings, body ochre, sand painting, and wooden carvings."
+    },
+    "broad_spectrum_and_storage": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "wild_cereals": 0.7,
+        "wild_wetland_tubers": 0.7,
+        "shallow_lake_wetland": 0.8,
+        "river_floodplain": 0.7,
+        "coastal_archipelago": 0.6,
+        "salt_and_shells": 0.5,
+        "hyper_arid_desert": -0.7
+      },
+      "provides_capabilities": [
+        "food_preservation_capable"
+      ],
+      "requires_capabilities": [],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Without pottery, foragers preserve seasonal surpluses by sun-drying, smoking, salting, or sealing food in stone-lined pits and woven baskets."
+    },
+    "polished_stone_woodworking": {
+      "hard_local_resources": [
+        "timber_forest"
+      ],
+      "trade_substitutable_resources": [
+        "timber_forest"
+      ],
+      "ecological_affinities": {
+        "timber_forest": 0.9,
+        "temperate_woodland": 0.8,
+        "tropical_forest": 0.8,
+        "shallow_lake_wetland": 0.5,
+        "grassland_steppe": -0.7,
+        "hyper_arid_desert": -0.9
+      },
+      "provides_capabilities": [
+        "craft_and_textile_capable"
+      ],
+      "requires_capabilities": [],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Treeless steppe and desert societies substitute bone, horn, flint scrapers, and imported cedar or driftwood for heavy timber joinery."
+    },
+    "plant_domestication": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "wild_cereals": 0.9,
+        "wild_wetland_tubers": 0.85,
+        "wild_maize_squash": 0.85,
+        "river_floodplain": 0.8,
+        "shallow_lake_wetland": 0.7,
+        "temperate_woodland": 0.6,
+        "tropical_forest": 0.5,
+        "arid_piedmont": 0.4,
+        "cold_tundra_boreal": -0.9,
+        "hyper_arid_desert": -1.0
+      },
+      "provides_capabilities": [
+        "sedentary_agriculture_capable"
+      ],
+      "requires_capabilities": [
+        "food_preservation_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "In cold tundra, high puna, or arid steppes lacking domesticable crops, societies rely on pastoral herding or intensive wetland and coastal foraging."
+    },
+    "animal_domestication": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "herd_sheep_goat_camelid": 0.9,
+        "draft_cattle_oxen": 0.85,
+        "grassland_steppe": 0.8,
+        "arid_piedmont": 0.7,
+        "high_mountain_puna": 0.7,
+        "tropical_savanna": 0.6,
+        "coastal_archipelago": -0.5,
+        "tropical_forest": -0.4
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "food_preservation_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Island and dense rainforest communities lacking large herd ungulates intensify fish-weirs, pig-keeping, or protein-rich legumes."
+    },
+    "sedentism_and_property": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "river_floodplain": 0.8,
+        "shallow_lake_wetland": 0.7,
+        "temperate_woodland": 0.6,
+        "coastal_archipelago": 0.5,
+        "hyper_arid_desert": -0.8,
+        "cold_tundra_boreal": -0.7
+      },
+      "provides_capabilities": [
+        "civic_governance_capable"
+      ],
+      "requires_capabilities": [
+        "food_preservation_capable",
+        "sedentary_agriculture_capable"
+      ],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Mobile steppe pastoralists and coastal fishers establish seasonal territory and lineage herd-rights rather than fixed farm plots."
+    },
+    "pottery_ceramics": {
+      "hard_local_resources": [
+        "clay_beds"
+      ],
+      "trade_substitutable_resources": [
+        "clay_beds"
+      ],
+      "ecological_affinities": {
+        "clay_beds": 1.0,
+        "river_floodplain": 0.8,
+        "shallow_lake_wetland": 0.7,
+        "temperate_woodland": 0.5,
+        "timber_forest": 0.3,
+        "high_mountain_puna": -0.5,
+        "hyper_arid_desert": -0.6
+      },
+      "provides_capabilities": [
+        "food_preservation_capable",
+        "craft_and_textile_capable"
+      ],
+      "requires_capabilities": [
+        "food_preservation_capable"
+      ],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Societies lacking clay beds boil food using heated stones in hide-lined pits and store goods in woven baskets, gourds, or carved stone bowls."
+    },
+    "permanent_housing_granaries": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "clay_beds": 0.7,
+        "timber_forest": 0.7,
+        "limestone_pozzolana": 0.5,
+        "river_floodplain": 0.7,
+        "temperate_woodland": 0.7,
+        "high_mountain_puna": 0.4,
+        "hyper_arid_desert": -0.5
+      },
+      "provides_capabilities": [
+        "food_preservation_capable"
+      ],
+      "requires_capabilities": [
+        "sedentary_agriculture_capable"
+      ],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Where timber is scarce, builders construct sun-dried mudbrick or dry-stone dwellings and elevated stone or plastered storage silos."
+    },
+    "weaving_and_sericulture": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "fiber_flax_cotton_silk": 0.95,
+        "herd_sheep_goat_camelid": 0.85,
+        "river_floodplain": 0.6,
+        "high_mountain_puna": 0.6,
+        "temperate_woodland": 0.5,
+        "cold_tundra_boreal": -0.7
+      },
+      "provides_capabilities": [
+        "craft_and_textile_capable"
+      ],
+      "requires_capabilities": [
+        "craft_and_textile_capable"
+      ],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Communities without flax, cotton, silk, or wool weave tree-bast fibers, nettle cords, palm fronds, or stitched animal hides."
+    },
+    "pastoral_transhumance": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "herd_sheep_goat_camelid": 0.95,
+        "draft_cattle_oxen": 0.8,
+        "grassland_steppe": 0.9,
+        "high_mountain_puna": 0.85,
+        "tropical_savanna": 0.8,
+        "arid_piedmont": 0.7,
+        "tropical_forest": -1.0,
+        "coastal_archipelago": -1.0,
+        "shallow_lake_wetland": -1.0
+      },
+      "provides_capabilities": [
+        "sedentary_agriculture_capable"
+      ],
+      "requires_capabilities": [
+        "food_preservation_capable"
+      ],
+      "diffusion_difficulty": "biome_bound",
+      "alternative_substitutes_note": "Forested and island societies lacking open grazing pastures instead specialize in coastal fisheries, agroforestry, or wetland tuber plots.",
+      "hard_any_local_resources": [
+        "herd_sheep_goat_camelid",
+        "draft_cattle_oxen"
+      ]
+    },
+    "wells_and_sanitation": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "subsurface_aquifer": 0.9,
+        "arid_piedmont": 0.7,
+        "river_floodplain": 0.6,
+        "temperate_woodland": 0.5,
+        "shallow_lake_wetland": 0.4
+      },
+      "provides_capabilities": [
+        "urban_water_capable"
+      ],
+      "requires_capabilities": [
+        "food_preservation_capable",
+        "sedentary_agriculture_capable"
+      ],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Villages in rocky or impermeable terrain lacking deep aquifers build spring-fed stone cisterns, bark-lined drains, and hillside refuse middens."
+    },
+    "village_councils": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "river_floodplain": 0.5,
+        "temperate_woodland": 0.5,
+        "tropical_savanna": 0.4
+      },
+      "provides_capabilities": [
+        "civic_governance_capable"
+      ],
+      "requires_capabilities": [
+        "sedentary_agriculture_capable"
+      ],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Dispersed pastoral or archipelago kin groups resolve disputes at seasonal aggregation councils rather than permanent village halls."
+    },
+    "long_distance_barter": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "obsidian": 0.85,
+        "salt_and_shells": 0.85,
+        "copper_ore": 0.6,
+        "navigable_waterway": 0.6,
+        "coastal_archipelago": 0.7,
+        "arid_piedmont": 0.5
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "craft_and_textile_capable"
+      ],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Regions without obsidian or marine shells trade salt cakes, ochre pigments, fine flint cores, or woven prestige textiles."
+    },
+    "megalithic_ritual_centers": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "limestone_pozzolana": 0.8,
+        "arid_piedmont": 0.6,
+        "temperate_woodland": 0.6,
+        "coastal_archipelago": 0.5,
+        "shallow_lake_wetland": -0.5
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "civic_governance_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Stone-poor alluvial plains and wetlands erect monumental earthen mounds, timber henges, or mudbrick ancestral shrines instead of megaliths."
+    },
+    "lunar_calendars_and_tokens": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "clay_beds": 0.75,
+        "river_floodplain": 0.7,
+        "arid_piedmont": 0.6,
+        "tropical_savanna": 0.5
+      },
+      "provides_capabilities": [
+        "recordkeeping_capable"
+      ],
+      "requires_capabilities": [
+        "food_preservation_capable",
+        "sedentary_agriculture_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Communities lacking clay for accounting tokens track harvests and lunar cycles with notched bone tallies, wooden sticks, or horizon stone markers."
+    },
+    "chiefdoms_and_specialization": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "river_floodplain": 0.7,
+        "temperate_woodland": 0.5,
+        "coastal_archipelago": 0.4,
+        "salt_and_shells": 0.5,
+        "cold_tundra_boreal": -0.6
+      },
+      "provides_capabilities": [
+        "civic_governance_capable"
+      ],
+      "requires_capabilities": [
+        "civic_governance_capable",
+        "recordkeeping_capable",
+        "craft_and_textile_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Where dense irrigation surpluses are absent, ranked chiefdoms coalesce around maritime shell-trade hubs or pastoral cattle-wealth lineages."
+    },
+    "bronze_metallurgy": {
+      "hard_local_resources": [
+        "copper_ore",
+        "tin_ore"
+      ],
+      "trade_substitutable_resources": [
+        "copper_ore",
+        "tin_ore"
+      ],
+      "ecological_affinities": {
+        "copper_ore": 1.0,
+        "tin_ore": 1.0,
+        "timber_forest": 0.7,
+        "arid_piedmont": 0.6,
+        "river_floodplain": 0.5,
+        "temperate_woodland": 0.5,
+        "high_mountain_puna": 0.4
+      },
+      "provides_capabilities": [
+        "early_metallurgy_capable"
+      ],
+      "requires_capabilities": [
+        "food_preservation_capable",
+        "craft_and_textile_capable"
+      ],
+      "diffusion_difficulty": "hard",
+      "alternative_substitutes_note": "Societies lacking copper and tin ores skip bronze entirely via direct iron smelting or rely on obsidian, jade, and polished stone blades."
+    },
+    "african_iron_metallurgy": {
+      "hard_local_resources": [
+        "iron_ore",
+        "timber_forest"
+      ],
+      "trade_substitutable_resources": [
+        "iron_ore"
+      ],
+      "ecological_affinities": {
+        "iron_ore": 1.0,
+        "timber_forest": 0.9,
+        "tropical_savanna": 0.9,
+        "tropical_forest": 0.7,
+        "river_floodplain": 0.4,
+        "hyper_arid_desert": -0.9
+      },
+      "provides_capabilities": [
+        "early_metallurgy_capable",
+        "iron_steel_capable"
+      ],
+      "requires_capabilities": [
+        "craft_and_textile_capable"
+      ],
+      "diffusion_difficulty": "hard",
+      "alternative_substitutes_note": "Regions lacking both iron ore and charcoal timber remain reliant on chipped flint or obsidian blades or import forged iron tools via savanna trade."
+    },
+    "canal_irrigation": {
+      "hard_local_resources": [],
+      "hard_any_local_resources": [
+        "navigable_waterway",
+        "subsurface_aquifer"
+      ],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "navigable_waterway": 1.0,
+        "river_floodplain": 1.0,
+        "arid_piedmont": 0.7,
+        "shallow_lake_wetland": 0.7,
+        "high_mountain_puna": -0.7,
+        "hyper_arid_desert": -0.9,
+        "coastal_archipelago": -1.0
+      },
+      "provides_capabilities": [
+        "sedentary_agriculture_capable"
+      ],
+      "requires_capabilities": [
+        "sedentary_agriculture_capable"
+      ],
+      "diffusion_difficulty": "biome_bound",
+      "alternative_substitutes_note": "Communities lacking alluvial river channels rely on rainfall dry-farming, hillside stone terraces, or subterranean qanat conduits."
+    },
+    "ox_drawn_plow": {
+      "hard_local_resources": [
+        "draft_cattle_oxen"
+      ],
+      "trade_substitutable_resources": [
+        "draft_cattle_oxen"
+      ],
+      "ecological_affinities": {
+        "draft_cattle_oxen": 1.0,
+        "river_floodplain": 0.8,
+        "temperate_woodland": 0.8,
+        "grassland_steppe": 0.6,
+        "tropical_savanna": 0.5,
+        "shallow_lake_wetland": -0.5,
+        "high_mountain_puna": -1.0,
+        "coastal_archipelago": -1.0
+      },
+      "provides_capabilities": [
+        "sedentary_agriculture_capable"
+      ],
+      "requires_capabilities": [
+        "sedentary_agriculture_capable",
+        "craft_and_textile_capable"
+      ],
+      "diffusion_difficulty": "biome_bound",
+      "alternative_substitutes_note": "Societies lacking draft oxen cultivate dense yields using human-powered chakitaklla foot-plows, digging sticks, or raised wetland chinampas."
+    },
+    "wheel_and_chariot": {
+      "hard_local_resources": [
+        "draft_cattle_oxen",
+        "timber_forest"
+      ],
+      "trade_substitutable_resources": [
+        "draft_cattle_oxen",
+        "timber_forest"
+      ],
+      "ecological_affinities": {
+        "draft_cattle_oxen": 0.9,
+        "timber_forest": 0.8,
+        "grassland_steppe": 0.9,
+        "river_floodplain": 0.7,
+        "arid_piedmont": 0.5,
+        "high_mountain_puna": -0.9,
+        "tropical_forest": -0.8,
+        "coastal_archipelago": -0.8
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "craft_and_textile_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Steep mountains, dense rainforests, and islands replace wheeled carts with llama pack trains, human porters, sledges, and dugout canoes."
+    },
+    "sail_and_river_shipping": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "navigable_waterway": 1.0,
+        "coastal_monsoon_sea": 1.0,
+        "river_floodplain": 0.9,
+        "coastal_archipelago": 0.95,
+        "shallow_lake_wetland": 0.6,
+        "timber_forest": 0.5,
+        "high_mountain_puna": -1.0,
+        "hyper_arid_desert": -1.0,
+        "grassland_steppe": -1.0,
+        "arid_piedmont": -1.0
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "craft_and_textile_capable"
+      ],
+      "diffusion_difficulty": "biome_bound",
+      "alternative_substitutes_note": "Landlocked steppe and highland polities substitute pack caravans, wheeled wagons, and suspension footpaths for river and sea shipping.",
+      "hard_any_local_resources": [
+        "navigable_waterway",
+        "coastal_monsoon_sea"
+      ]
+    },
+    "shaft_and_opencast_mining": {
+      "hard_local_resources": [],
+      "hard_any_local_resources": [
+        "copper_ore",
+        "tin_ore",
+        "iron_ore",
+        "flint_chert",
+        "obsidian",
+        "salt_and_shells",
+        "limestone_pozzolana"
+      ],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "copper_ore": 0.9,
+        "tin_ore": 0.9,
+        "iron_ore": 0.9,
+        "high_mountain_puna": 0.8,
+        "arid_piedmont": 0.7,
+        "temperate_woodland": 0.6,
+        "timber_forest": 0.5,
+        "shallow_lake_wetland": -0.7
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "craft_and_textile_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Alluvial plains without bedrock seams extract placer stream tin, bog iron, or surface salt pans instead of deep timber-shored shafts."
+    },
+    "brickmaking_and_monuments": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "clay_beds": 0.9,
+        "limestone_pozzolana": 0.85,
+        "river_floodplain": 0.8,
+        "arid_piedmont": 0.6,
+        "timber_forest": 0.4,
+        "cold_tundra_boreal": -0.7
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "food_preservation_capable",
+        "sedentary_agriculture_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Clay-poor mountainous or forested polities build monumental platforms from dry-stone masonry, compacted rammed earth, or heavy timber."
+    },
+    "urban_grid_and_drainage": {
+      "hard_local_resources": [
+        "clay_beds"
+      ],
+      "trade_substitutable_resources": [
+        "clay_beds"
+      ],
+      "ecological_affinities": {
+        "clay_beds": 0.9,
+        "river_floodplain": 0.9,
+        "limestone_pozzolana": 0.5,
+        "subsurface_aquifer": 0.5,
+        "grassland_steppe": -0.6,
+        "cold_tundra_boreal": -0.8
+      },
+      "provides_capabilities": [
+        "urban_water_capable"
+      ],
+      "requires_capabilities": [
+        "urban_water_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Towns without baked brick or terracotta line street drains with flat flagstones, wooden planks, or open stone-pitched runoff channels."
+    },
+    "cuneiform_and_hieroglyphs": {
+      "hard_local_resources": [
+        "clay_beds"
+      ],
+      "trade_substitutable_resources": [
+        "clay_beds"
+      ],
+      "ecological_affinities": {
+        "clay_beds": 0.95,
+        "river_floodplain": 0.9,
+        "shallow_lake_wetland": 0.6,
+        "high_mountain_puna": -0.8,
+        "cold_tundra_boreal": -0.8
+      },
+      "provides_capabilities": [
+        "recordkeeping_capable"
+      ],
+      "requires_capabilities": [
+        "recordkeeping_capable",
+        "civic_governance_capable"
+      ],
+      "diffusion_difficulty": "hard",
+      "alternative_substitutes_note": "Societies lacking riverine clay tablets or papyrus reeds record accounts via knotted cotton or wool quipus, carved wood, or inked leather."
+    },
+    "oracle_bone_script": {
+      "hard_local_resources": [
+        "draft_cattle_oxen"
+      ],
+      "trade_substitutable_resources": [
+        "draft_cattle_oxen"
+      ],
+      "ecological_affinities": {
+        "draft_cattle_oxen": 0.85,
+        "river_floodplain": 0.8,
+        "temperate_woodland": 0.6,
+        "copper_ore": 0.4,
+        "coastal_archipelago": -0.6
+      },
+      "provides_capabilities": [
+        "recordkeeping_capable"
+      ],
+      "requires_capabilities": [
+        "early_metallurgy_capable"
+      ],
+      "diffusion_difficulty": "hard",
+      "alternative_substitutes_note": "Where ox scapulae or bronze rods are unavailable, courts record dynastic divinations on bamboo slips, clay tablets, or stone stelae."
+    },
+    "andean_quipu_and_ayllu": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "high_mountain_puna": 1.0,
+        "herd_sheep_goat_camelid": 0.95,
+        "fiber_flax_cotton_silk": 0.85,
+        "arid_piedmont": 0.7,
+        "river_floodplain": 0.2
+      },
+      "provides_capabilities": [
+        "recordkeeping_capable",
+        "civic_governance_capable"
+      ],
+      "requires_capabilities": [
+        "craft_and_textile_capable"
+      ],
+      "diffusion_difficulty": "hard",
+      "alternative_substitutes_note": "Lowland societies with abundant clay or reeds instead use stylus-pressed tablets, bamboo tallies, or inked papyrus scrolls."
+    },
+    "codified_law": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "river_floodplain": 0.6,
+        "arid_piedmont": 0.5,
+        "limestone_pozzolana": 0.4
+      },
+      "provides_capabilities": [
+        "civic_governance_capable"
+      ],
+      "requires_capabilities": [
+        "civic_governance_capable",
+        "recordkeeping_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Polities without monumental stone stelae enforce customary law through oral elder councils, memorized verse codes, or knotted-cord registries."
+    },
+    "taxation_and_granaries": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "river_floodplain": 0.9,
+        "temperate_woodland": 0.6,
+        "shallow_lake_wetland": 0.5,
+        "hyper_arid_desert": -0.7
+      },
+      "provides_capabilities": [
+        "food_preservation_capable",
+        "civic_governance_capable"
+      ],
+      "requires_capabilities": [
+        "sedentary_agriculture_capable",
+        "recordkeeping_capable",
+        "civic_governance_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Pastoral and maritime polities lacking grain-silo surpluses assess tribute in livestock head-counts, salt, dried fish, or port customs."
+    },
+    "priesthood_and_calendars": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "river_floodplain": 0.8,
+        "arid_piedmont": 0.6,
+        "high_mountain_puna": 0.5
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "recordkeeping_capable",
+        "civic_governance_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Smaller or decentralized societies maintain seasonal ritual calendars through lineage shamans, horizon markers, and oral astronomy."
+    },
+    "iron_smelting": {
+      "hard_local_resources": [
+        "iron_ore",
+        "timber_forest"
+      ],
+      "trade_substitutable_resources": [
+        "iron_ore"
+      ],
+      "ecological_affinities": {
+        "iron_ore": 1.0,
+        "timber_forest": 0.9,
+        "temperate_woodland": 0.8,
+        "arid_piedmont": 0.5,
+        "tropical_savanna": 0.6,
+        "hyper_arid_desert": -0.9,
+        "grassland_steppe": -0.6
+      },
+      "provides_capabilities": [
+        "iron_steel_capable"
+      ],
+      "requires_capabilities": [
+        "early_metallurgy_capable"
+      ],
+      "diffusion_difficulty": "hard",
+      "alternative_substitutes_note": "Wood-scarce deserts and steppes or iron-poor islands continue using bronze, imported iron bars, or dense hardwood and obsidian tools."
+    },
+    "bloomery_wrought_iron": {
+      "hard_local_resources": [
+        "iron_ore",
+        "timber_forest"
+      ],
+      "trade_substitutable_resources": [
+        "iron_ore"
+      ],
+      "ecological_affinities": {
+        "iron_ore": 1.0,
+        "timber_forest": 0.9,
+        "temperate_woodland": 0.8,
+        "tropical_savanna": 0.8,
+        "arid_piedmont": 0.5
+      },
+      "provides_capabilities": [
+        "iron_steel_capable"
+      ],
+      "requires_capabilities": [
+        "iron_steel_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Regions without local iron ore and charcoal timber import finished wrought-iron ingots or rely on cast-iron or bronze smithing."
+    },
+    "cast_iron_and_blast_furnace": {
+      "hard_local_resources": [
+        "iron_ore",
+        "timber_forest"
+      ],
+      "trade_substitutable_resources": [
+        "iron_ore"
+      ],
+      "ecological_affinities": {
+        "iron_ore": 1.0,
+        "timber_forest": 0.95,
+        "temperate_woodland": 0.8,
+        "river_floodplain": 0.6,
+        "clay_beds": 0.6,
+        "hyper_arid_desert": -1.0
+      },
+      "provides_capabilities": [
+        "iron_steel_capable"
+      ],
+      "requires_capabilities": [
+        "iron_steel_capable"
+      ],
+      "diffusion_difficulty": "hard",
+      "alternative_substitutes_note": "Without massive charcoal forests and refractory blast furnaces, smiths hammer lower-temperature bloomery wrought iron instead."
+    },
+    "iron_weaponry_and_fortifications": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "iron_ore": 0.7,
+        "river_floodplain": 0.7,
+        "arid_piedmont": 0.6,
+        "clay_beds": 0.5
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "iron_steel_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Iron-scarce regions defend settlements with bronze-tipped pikes, obsidian macuahuitl clubs, timber palisades, and earthen moats."
+    },
+    "qanat_underground_aqueducts": {
+      "hard_local_resources": [
+        "subsurface_aquifer"
+      ],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "subsurface_aquifer": 1.0,
+        "arid_piedmont": 1.0,
+        "hyper_arid_desert": 0.85,
+        "shallow_lake_wetland": -0.9,
+        "tropical_forest": -0.9,
+        "coastal_archipelago": -0.8
+      },
+      "provides_capabilities": [
+        "urban_water_capable",
+        "sedentary_agriculture_capable"
+      ],
+      "requires_capabilities": [
+        "urban_water_capable"
+      ],
+      "diffusion_difficulty": "biome_bound",
+      "alternative_substitutes_note": "Humid lowlands and high mountains lacking arid piedmont aquifers rely on open river canals, stone aqueducts, or terraced rainwater cisterns."
+    },
+    "alphabetic_writing": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "coastal_monsoon_sea": 0.7,
+        "navigable_waterway": 0.7,
+        "coastal_archipelago": 0.7,
+        "arid_piedmont": 0.5
+      },
+      "provides_capabilities": [
+        "recordkeeping_capable"
+      ],
+      "requires_capabilities": [
+        "recordkeeping_capable"
+      ],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Polities retaining logographic scripts or tactile quipus achieve administrative cohesion without adopting phonetic alphabets."
+    },
+    "standardized_coinage": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [
+        "copper_ore",
+        "iron_ore"
+      ],
+      "ecological_affinities": {
+        "copper_ore": 0.85,
+        "coastal_archipelago": 0.6,
+        "arid_piedmont": 0.6,
+        "river_floodplain": 0.6,
+        "salt_and_shells": 0.4
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "early_metallurgy_capable",
+        "civic_governance_capable"
+      ],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Metal-coinless economies conduct retail and state exchange using cowrie shells, cacao beans, weighed hack-bullion, or grain-credit tallies.",
+      "hard_any_local_resources": [
+        "copper_ore",
+        "iron_ore",
+        "obsidian",
+        "salt_and_shells"
+      ]
+    },
+    "standing_armies_and_logistics": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "river_floodplain": 0.8,
+        "arid_piedmont": 0.6,
+        "grassland_steppe": 0.6,
+        "temperate_woodland": 0.5
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "iron_steel_capable",
+        "civic_governance_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Resource-constrained kingdoms substitute seasonal militia levies, nomadic horse-archer confederacies, or mercenary bands for salaried armies."
+    },
+    "chinese_axial_philosophy": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "river_floodplain": 0.7,
+        "temperate_woodland": 0.7
+      },
+      "provides_capabilities": [
+        "axial_ethics_capable"
+      ],
+      "requires_capabilities": [
+        "recordkeeping_capable",
+        "civic_governance_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Societies outside East Asian literate traditions cultivate parallel moral-civic orders via Upanishadic ethics, Zoroastrian dualism, or civic philosophy."
+    },
+    "indian_axial_philosophy": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "river_floodplain": 0.7,
+        "tropical_forest": 0.5,
+        "temperate_woodland": 0.5
+      },
+      "provides_capabilities": [
+        "axial_ethics_capable"
+      ],
+      "requires_capabilities": [
+        "urban_water_capable",
+        "civic_governance_capable"
+      ],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Regions without urbanized monastic sanghas develop ethical universalism through civic philosophy, prophetic law, or ancestral lineage rites."
+    },
+    "zoroastrian_ethics": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "arid_piedmont": 0.7,
+        "grassland_steppe": 0.5
+      },
+      "provides_capabilities": [
+        "axial_ethics_capable"
+      ],
+      "requires_capabilities": [
+        "civic_governance_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Non-Iranian multi-ethnic polities forge universal moral order via Confucian propriety, Buddhist Dhamma, or natural-law philosophy."
+    },
+    "greek_presocratic_philosophy": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "coastal_archipelago": 0.85,
+        "coastal_monsoon_sea": 0.6,
+        "temperate_woodland": 0.5
+      },
+      "provides_capabilities": [
+        "axial_ethics_capable"
+      ],
+      "requires_capabilities": [
+        "recordkeeping_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Inland agrarian empires pursue systematic cosmology and mathematics inside temple academies and court astronomy bureaus rather than maritime poleis."
+    },
+    "roman_concrete_aqueducts": {
+      "hard_local_resources": [
+        "limestone_pozzolana"
+      ],
+      "trade_substitutable_resources": [
+        "limestone_pozzolana"
+      ],
+      "ecological_affinities": {
+        "limestone_pozzolana": 1.0,
+        "temperate_woodland": 0.7,
+        "arid_piedmont": 0.6,
+        "coastal_archipelago": 0.5,
+        "shallow_lake_wetland": -0.6
+      },
+      "provides_capabilities": [
+        "urban_water_capable"
+      ],
+      "requires_capabilities": [
+        "urban_water_capable"
+      ],
+      "diffusion_difficulty": "hard",
+      "alternative_substitutes_note": "Regions without pozzolanic volcanic ash or lime mortar supply cities using subterranean qanats, puquio trenches, or brick-lined canals."
+    },
+    "dujiangyan_chinese_agritech": {
+      "hard_local_resources": [
+        "navigable_waterway"
+      ],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "navigable_waterway": 1.0,
+        "river_floodplain": 1.0,
+        "temperate_woodland": 0.7,
+        "draft_cattle_oxen": 0.8,
+        "iron_ore": 0.6,
+        "hyper_arid_desert": -1.0,
+        "high_mountain_puna": -0.8
+      },
+      "provides_capabilities": [
+        "sedentary_agriculture_capable"
+      ],
+      "requires_capabilities": [
+        "sedentary_agriculture_capable",
+        "iron_steel_capable"
+      ],
+      "diffusion_difficulty": "biome_bound",
+      "alternative_substitutes_note": "Arid piedmonts and steep highlands lacking flood-prone alluvial rivers build subterranean qanats or stone-faced hillside terraces instead."
+    },
+    "andean_terracing_puquios": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "high_mountain_puna": 1.0,
+        "arid_piedmont": 0.8,
+        "subsurface_aquifer": 0.8,
+        "hyper_arid_desert": 0.5,
+        "river_floodplain": -1.0,
+        "shallow_lake_wetland": -1.0
+      },
+      "provides_capabilities": [
+        "sedentary_agriculture_capable",
+        "urban_water_capable"
+      ],
+      "requires_capabilities": [
+        "sedentary_agriculture_capable",
+        "recordkeeping_capable"
+      ],
+      "diffusion_difficulty": "biome_bound",
+      "alternative_substitutes_note": "Flat alluvial valleys and shallow lakes replace mountain terraces and puquios with river-basin canals or raised wetland chinampas."
+    },
+    "chinampa_raised_fields": {
+      "hard_local_resources": [
+        "wild_maize_squash",
+        "navigable_waterway"
+      ],
+      "trade_substitutable_resources": [
+        "wild_maize_squash"
+      ],
+      "ecological_affinities": {
+        "shallow_lake_wetland": 1.0,
+        "wild_maize_squash": 0.9,
+        "navigable_waterway": 0.9,
+        "wild_wetland_tubers": 0.5,
+        "hyper_arid_desert": -1.0,
+        "high_mountain_puna": -1.0,
+        "arid_piedmont": -0.8
+      },
+      "provides_capabilities": [
+        "sedentary_agriculture_capable"
+      ],
+      "requires_capabilities": [
+        "sedentary_agriculture_capable",
+        "craft_and_textile_capable"
+      ],
+      "diffusion_difficulty": "biome_bound",
+      "alternative_substitutes_note": "Dryland basins and mountain slopes lacking shallow lakes instead deploy canal-fed floodplain plots, qanats, or stone terraces."
+    },
+    "imperial_roads_postal_relay": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "arid_piedmont": 0.7,
+        "grassland_steppe": 0.7,
+        "temperate_woodland": 0.6,
+        "river_floodplain": 0.6,
+        "limestone_pozzolana": 0.6,
+        "coastal_archipelago": -0.7,
+        "shallow_lake_wetland": -0.5
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "civic_governance_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Archipelago and wetland empires substitute coastal relay galleys and river-canal courier barges for paved overland highways."
+    },
+    "watermills_mechanical_engineering": {
+      "hard_local_resources": [
+        "navigable_waterway",
+        "timber_forest"
+      ],
+      "trade_substitutable_resources": [
+        "timber_forest"
+      ],
+      "ecological_affinities": {
+        "navigable_waterway": 1.0,
+        "timber_forest": 0.85,
+        "temperate_woodland": 0.8,
+        "river_floodplain": 0.7,
+        "iron_ore": 0.5,
+        "hyper_arid_desert": -1.0,
+        "grassland_steppe": -0.5
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "sedentary_agriculture_capable",
+        "iron_steel_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Arid and flat streamless regions power grain mills and furnace bellows using animal-turned capstans, rotary hand querns, or piston bellows."
+    },
+    "papermaking_writing_media": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [
+        "fiber_flax_cotton_silk"
+      ],
+      "ecological_affinities": {
+        "fiber_flax_cotton_silk": 1.0,
+        "navigable_waterway": 0.7,
+        "temperate_woodland": 0.7,
+        "river_floodplain": 0.7,
+        "hyper_arid_desert": -0.8
+      },
+      "provides_capabilities": [
+        "recordkeeping_capable"
+      ],
+      "requires_capabilities": [
+        "recordkeeping_capable",
+        "craft_and_textile_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Regions lacking bast-fiber pulping workshops write on animal-skin parchment, papyrus reed scrolls, palm leaves, or incised bamboo slips."
+    },
+    "lodestone_magnetic_compass": {
+      "hard_local_resources": [
+        "magnetite"
+      ],
+      "trade_substitutable_resources": [
+        "magnetite"
+      ],
+      "ecological_affinities": {
+        "magnetite": 1.0,
+        "iron_ore": 0.6,
+        "copper_ore": 0.5,
+        "arid_piedmont": 0.4,
+        "temperate_woodland": 0.4
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "early_metallurgy_capable",
+        "iron_steel_capable"
+      ],
+      "diffusion_difficulty": "hard",
+      "alternative_substitutes_note": "Without natural magnetite lodestones, navigators and surveyors orient cities and voyages using star positions, sun-shadows, and monsoon winds."
+    },
+    "wootz_crucible_steel": {
+      "hard_local_resources": [
+        "iron_ore",
+        "timber_forest",
+        "clay_beds"
+      ],
+      "trade_substitutable_resources": [
+        "iron_ore",
+        "clay_beds"
+      ],
+      "ecological_affinities": {
+        "iron_ore": 1.0,
+        "timber_forest": 0.9,
+        "clay_beds": 0.7,
+        "tropical_savanna": 0.8,
+        "tropical_forest": 0.6,
+        "coastal_monsoon_sea": 0.5,
+        "hyper_arid_desert": -0.9
+      },
+      "provides_capabilities": [
+        "iron_steel_capable"
+      ],
+      "requires_capabilities": [
+        "iron_steel_capable"
+      ],
+      "diffusion_difficulty": "hard",
+      "alternative_substitutes_note": "Where refractory crucible clay or hardwood charcoal are absent, smiths forge lower-carbon bloomery steel or import finished Damascus ingots."
+    },
+    "glassblowing": {
+      "hard_local_resources": [
+        "limestone_pozzolana"
+      ],
+      "trade_substitutable_resources": [
+        "limestone_pozzolana",
+        "salt_and_shells"
+      ],
+      "ecological_affinities": {
+        "salt_and_shells": 0.8,
+        "limestone_pozzolana": 0.8,
+        "timber_forest": 0.7,
+        "coastal_archipelago": 0.7,
+        "arid_piedmont": 0.6,
+        "river_floodplain": 0.6,
+        "cold_tundra_boreal": -0.7
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "food_preservation_capable",
+        "craft_and_textile_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Regions lacking natron/plant-ash flux or high-heat kilns store oils and liquids in glazed stoneware, lacquered wood, or sealed skins."
+    },
+    "positional_decimal_zero": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "river_floodplain": 0.6,
+        "tropical_forest": 0.4,
+        "coastal_monsoon_sea": 0.5
+      },
+      "provides_capabilities": [
+        "recordkeeping_capable"
+      ],
+      "requires_capabilities": [
+        "recordkeeping_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Civilizations without positional zero notation compute complex fiscal and astronomical tables using abacus counting boards or knotted quipu cords."
+    },
+    "classical_geometry_and_astronomy": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "coastal_archipelago": 0.7,
+        "river_floodplain": 0.7,
+        "arid_piedmont": 0.6,
+        "coastal_monsoon_sea": 0.6,
+        "temperate_woodland": 0.5
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "recordkeeping_capable",
+        "civic_governance_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Polities without geometric axiom treatises manage land surveying and eclipse prediction through empirical rope-stretcher tables and oral sky lore."
+    },
+    "empirical_medicine_and_surgery": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "river_floodplain": 0.7,
+        "tropical_forest": 0.6,
+        "temperate_woodland": 0.5,
+        "coastal_archipelago": 0.5,
+        "tropical_savanna": 0.5
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "recordkeeping_capable",
+        "urban_water_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Decentralized communities without urban medical schools transmit bone-setting, trepanation, and botanical remedies via lineage healers."
+    },
+    "persian_satrapy_governance": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "arid_piedmont": 0.8,
+        "grassland_steppe": 0.5,
+        "subsurface_aquifer": 0.4
+      },
+      "provides_capabilities": [
+        "imperial_statecraft_capable"
+      ],
+      "requires_capabilities": [
+        "axial_ethics_capable",
+        "civic_governance_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Compact city-states and maritime leagues favor citizen-assembly federalism or meritocratic prefectures over viceregal satrapies."
+    },
+    "roman_law_republic_democracy": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "coastal_archipelago": 0.7,
+        "temperate_woodland": 0.6,
+        "coastal_monsoon_sea": 0.4
+      },
+      "provides_capabilities": [
+        "imperial_statecraft_capable"
+      ],
+      "requires_capabilities": [
+        "civic_governance_capable",
+        "recordkeeping_capable",
+        "axial_ethics_capable"
+      ],
+      "diffusion_difficulty": "hard",
+      "alternative_substitutes_note": "Monarchical and continental empires maintain legal predictability through royal edicts, Dhamma pillars, or salaried magistrate courts."
+    },
+    "mauryan_statecraft_ashoka_dhamma": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "river_floodplain": 0.8,
+        "tropical_forest": 0.5,
+        "tropical_savanna": 0.5
+      },
+      "provides_capabilities": [
+        "imperial_statecraft_capable"
+      ],
+      "requires_capabilities": [
+        "axial_ethics_capable",
+        "iron_steel_capable",
+        "civic_governance_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Regions outside South Asian Sangha networks pursue state welfare through Ever-Normal Granaries, Cura annonae doles, or satrapal charters."
+    },
+    "imperial_civil_service_china": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "river_floodplain": 0.8,
+        "temperate_woodland": 0.7
+      },
+      "provides_capabilities": [
+        "imperial_statecraft_capable"
+      ],
+      "requires_capabilities": [
+        "recordkeeping_capable",
+        "axial_ethics_capable",
+        "iron_steel_capable"
+      ],
+      "diffusion_difficulty": "hard",
+      "alternative_substitutes_note": "Polities without paper-based exam academies administer provinces through aristocratic senates, satrapal governors, or monastic scribes."
+    },
+    "libraries_academies_higher_learning": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "river_floodplain": 0.6,
+        "coastal_archipelago": 0.6,
+        "coastal_monsoon_sea": 0.5
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "civic_governance_capable",
+        "recordkeeping_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Without royal stone libraries, scholars preserve learning in residential monastic colleges, philosophical groves, or family archive houses."
+    },
+    "intercontinental_trade_networks": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "coastal_monsoon_sea": 0.95,
+        "navigable_waterway": 0.7,
+        "arid_piedmont": 0.6,
+        "fiber_flax_cotton_silk": 0.6,
+        "salt_and_shells": 0.5,
+        "cold_tundra_boreal": -0.7
+      },
+      "provides_capabilities": [],
+      "requires_capabilities": [
+        "civic_governance_capable"
+      ],
+      "diffusion_difficulty": "easy",
+      "alternative_substitutes_note": "Geographically isolated hemispheres build regional vertical-archipelago or river-basin exchange webs in place of Afro-Eurasian monsoon routes."
+    },
+    "aksumite_kushite_african_trade_states": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "tropical_savanna": 0.85,
+        "arid_piedmont": 0.7,
+        "coastal_monsoon_sea": 0.85,
+        "navigable_waterway": 0.8,
+        "iron_ore": 0.7
+      },
+      "provides_capabilities": [
+        "imperial_statecraft_capable"
+      ],
+      "requires_capabilities": [
+        "iron_steel_capable",
+        "civic_governance_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Interior African and Eurasian polities lacking Red Sea ports build wealth around trans-Saharan oasis caravans or riverine iron-smelting confederations."
+    },
+    "mesoamerican_calendrics_urbanism": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "wild_maize_squash": 0.9,
+        "shallow_lake_wetland": 0.8,
+        "tropical_forest": 0.7,
+        "obsidian": 0.8,
+        "limestone_pozzolana": 0.6
+      },
+      "provides_capabilities": [
+        "imperial_statecraft_capable"
+      ],
+      "requires_capabilities": [
+        "sedentary_agriculture_capable",
+        "recordkeeping_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Old World urban empires coordinate multi-ethnic cities using lunar-solar calendars, draft-animal grain transport, and alphabetic registries."
+    },
+    "urban_sanitation_welfare_granaries": {
+      "hard_local_resources": [],
+      "trade_substitutable_resources": [],
+      "ecological_affinities": {
+        "river_floodplain": 0.8,
+        "coastal_monsoon_sea": 0.6,
+        "limestone_pozzolana": 0.5,
+        "clay_beds": 0.5
+      },
+      "provides_capabilities": [
+        "urban_water_capable",
+        "food_preservation_capable"
+      ],
+      "requires_capabilities": [
+        "urban_water_capable",
+        "civic_governance_capable"
+      ],
+      "diffusion_difficulty": "moderate",
+      "alternative_substitutes_note": "Smaller kingdoms stabilize food supplies and urban hygiene via localized temple storehouses, neighborhood wells, and seasonal market price edicts."
+    }
+  },
+  "interaction_rules": {
+    "ai_society_simulation": {
+      "society_count_range": [
+        12,
+        25
+      ],
+      "default_society_count": 18,
+      "world_macro_grid": {
+        "width": 64,
+        "height": 48,
+        "tile_km": 10
+      },
+      "base_era_pace": {
+        "1": 8.0,
+        "2": 12.0,
+        "3": 16.0,
+        "4": 20.0,
+        "5": 24.0
+      },
+      "node_unlock_cost_by_era": {
+        "1": 25.0,
+        "2": 45.0,
+        "3": 75.0,
+        "4": 110.0,
+        "5": 150.0
+      },
+      "pace_trait_variance_range": [
+        0.8,
+        1.25
+      ],
+      "momentum_split_top_k": [
+        0.7,
+        0.3
+      ],
+      "priority_weights": {
+        "readiness_met_base": 1.0,
+        "readiness_unmet_floor": 0.05,
+        "need_crisis_base": 2.5,
+        "need_crisis_severity_scale": 3.5,
+        "need_dormant_floor": 0.1,
+        "ecological_affinity_bounds": [
+          0.1,
+          2.2
+        ],
+        "ecological_match_bonus": 0.6,
+        "missing_primary_input_penalty": -0.7,
+        "cultural_inertia_same_branch": 1.8,
+        "cultural_inertia_rival_branch_penalty": 0.55,
+        "diffusion_exposure_weight": 0.4
+      }
+    },
+    "reading_pace_and_rubber_banding": {
+      "tick_cadence_ms": {
+        "1x": 3000,
+        "2x": 1500,
+        "4x": 750
+      },
+      "historical_years_per_tick": {
+        "1": 2500,
+        "2": 150,
+        "3": 25,
+        "4": 5,
+        "5": 1
+      },
+      "pause_states": [
+        "ARTICLE_READING_PAUSED",
+        "QUIZ_MODAL_PAUSED",
+        "CRISIS_DECISION_HOLD"
+      ],
+      "max_era_lead_ceiling": 2.0,
+      "max_era_lag_floor": -1.5,
+      "lead_damping_min_multiplier": 0.08,
+      "lag_catchup_max_multiplier": 2.0,
+      "non_lethal_era_gap_threshold": 2,
+      "crisis_hold_cooldown_ticks": 5,
+      "soft_lead_damping_start": 1.0,
+      "hard_era_lead_ceiling": 2.0,
+      "stagnation_camping_threshold_ticks": 25,
+      "stagnation_resource_pressure_per_tick": 0.02,
+      "diffusion_max_era_delta": 1,
+      "quiz_failure_cooldown_ticks": 3
+    },
+    "trade_and_complementarity": {
+      "imported_inputs": [
+        "tin_ore",
+        "iron_ore",
+        "clay_beds",
+        "timber_forest",
+        "obsidian",
+        "fiber_flax_cotton_silk",
+        "salt_and_shells"
+      ],
+      "era_max_reach_macro_tiles": {
+        "1": {
+          "overland": 2,
+          "maritime": 2
+        },
+        "2": {
+          "overland": 5,
+          "maritime": 7
+        },
+        "3": {
+          "overland": 12,
+          "maritime": 22
+        },
+        "4": {
+          "overland": 22,
+          "maritime": 36
+        },
+        "5": {
+          "overland": 64,
+          "maritime": 64
+        }
+      },
+      "terrain_distance_cost": {
+        "river_floodplain": 0.45,
+        "coastal_archipelago": 0.45,
+        "grassland_steppe": 1.0,
+        "arid_piedmont": 1.25,
+        "temperate_woodland": 1.35,
+        "tropical_savanna": 1.15,
+        "tropical_forest": 1.65,
+        "shallow_lake_wetland": 0.85,
+        "hyper_arid_desert": 1.85,
+        "high_mountain_puna": 2.2,
+        "cold_tundra_boreal": 1.9
+      },
+      "transport_multipliers": {
+        "era_1_2_foot": 0.5,
+        "era_3_cart_or_sail": 1.0,
+        "era_4_coinage_or_roads": 1.45,
+        "era_5_intercontinental": 1.85
+      },
+      "distance_decay_k": 0.08,
+      "min_route_flow_threshold": 0.15,
+      "trade_volume_per_route_flow": 0.18,
+      "admin_load_per_trade_gain": 0.12,
+      "resource_pressure_relief_per_import": 0.25,
+      "route_open_threshold": 0.2,
+      "route_close_threshold": 0.1,
+      "route_close_consec_ticks": 2,
+      "min_route_persistence_ticks": 4,
+      "route_flow_ema_alpha": 0.35,
+      "no_reexport_of_imports": true
+    },
+    "tech_and_institutional_diffusion": {
+      "tiers": {
+        "easy": {
+          "contact_ticks_required": 3,
+          "rate_multiplier": 1.0,
+          "prerequisite_rule": "require_1_ancestor",
+          "adaptation_penalty": 0.0
+        },
+        "moderate": {
+          "contact_ticks_required": 6,
+          "rate_multiplier": 0.65,
+          "prerequisite_rule": "half_prereqs_or_era_minus_1",
+          "adaptation_penalty": {
+            "output_modifier": -0.1,
+            "duration_ticks": 5
+          }
+        },
+        "hard": {
+          "contact_ticks_required": 10,
+          "rate_multiplier": 0.35,
+          "prerequisite_rule": "metric_floor_and_era_parity",
+          "adaptation_penalty": {
+            "social_cohesion_delta": -0.08,
+            "duration_ticks": 6
+          }
+        },
+        "biome_bound": {
+          "contact_ticks_required": 8,
+          "contact_ticks_matching_biome": 4,
+          "rate_multiplier_mismatch": 0.25,
+          "rate_multiplier_match": 0.85,
+          "prerequisite_rule": "biome_tile_or_double_upkeep",
+          "adaptation_penalty": {
+            "yield_modifier": -0.5,
+            "resource_pressure_delta": 0.1
+          }
+        }
+      },
+      "exposure_weights": {
+        "border_contact": 0.45,
+        "trade_route_flow": 0.55,
+        "diplomatic_or_tribute_tie": 0.3,
+        "great_library_bonus": 0.25,
+        "alphabetic_literacy_bonus": 0.2,
+        "vassal_overlord_multiplier": 2.0
+      },
+      "syncretic_branch_bonus": {
+        "enabled": true,
+        "trade_volume_bonus": 0.05,
+        "scholar_leisure_bonus": 0.05
+      }
+    },
+    "military_tribute_and_asymmetry": {
+      "node_power_weights": {
+        "composite_projectiles": 0.2,
+        "bronze_metallurgy": 0.35,
+        "african_iron_metallurgy": 0.4,
+        "wheel_and_chariot": 0.3,
+        "iron_smelting": 0.45,
+        "bloomery_wrought_iron": 0.3,
+        "iron_weaponry_and_fortifications": 0.75,
+        "standing_armies_and_logistics": 0.9,
+        "wootz_crucible_steel": 0.35,
+        "shaft_and_opencast_mining": 0.15
+      },
+      "terrain_defense_multipliers": {
+        "river_floodplain": 1.0,
+        "grassland_steppe": 1.05,
+        "arid_piedmont": 1.2,
+        "coastal_archipelago": 1.2,
+        "temperate_woodland": 1.35,
+        "tropical_savanna": 1.35,
+        "tropical_forest": 1.45,
+        "shallow_lake_wetland": 1.5,
+        "high_mountain_puna": 1.65,
+        "cold_tundra_boreal": 1.4,
+        "hyper_arid_desert": 1.5
+      },
+      "power_ratio_thresholds": {
+        "raiding_min": 1.4,
+        "tribute_ultimatum_min": 2.2,
+        "border_annexation_min": 3.5
+      },
+      "tribute_terms": {
+        "surplus_tithe_ratio": 0.15,
+        "diplomatic_tie_granted": 0.65,
+        "reclamation_parity_ratio": 0.7,
+        "overlord_instability_revolt_cohesion": 0.35
+      },
+      "anti_frustration_safeguards": {
+        "protect_player_capital_tile": true,
+        "telegraph_warning_ticks": 4,
+        "defensive_need_priority_boost": 0.6,
+        "pastoral_or_era1_raid_evasion": 0.65,
+        "coalition_infamy_threshold": 0.6
+      }
+    },
+    "epidemiological_and_economic_spillovers": {
+      "pathogen_model": {
+        "animal_domestication_baseline": 0.18,
+        "density_threshold": 0.55,
+        "density_tick_rate": 0.03,
+        "intercontinental_trade_tick_rate": 0.02,
+        "sanitation_mitigation": {
+          "wells_and_sanitation": 0.25,
+          "urban_grid_and_drainage": 0.3,
+          "zoroastrian_ethics": 0.1,
+          "urban_sanitation_welfare_granaries": 0.2,
+          "empirical_medicine_and_surgery": 0.25
+        },
+        "first_contact_gap_trigger": 0.2,
+        "max_shock_severity": 0.45,
+        "outbreak_duration_ticks": 4,
+        "max_cumulative_pop_loss_per_outbreak": 0.22,
+        "post_outbreak_resistance_gain_fraction": 0.55,
+        "resistance_adaptation_ticks": 8
+      },
+      "monetization_spillover": {
+        "trigger_node": "standardized_coinage",
+        "min_route_flow": 0.25,
+        "max_mon_shock": 0.3,
+        "institutional_buffers": {
+          "andean_quipu_and_ayllu": 0.6,
+          "codified_law": 0.6,
+          "band_reciprocity": 0.4
+        },
+        "trade_volume_boost_scale": 0.12,
+        "admin_load_spike_scale": 0.55,
+        "social_cohesion_drain_scale": 0.35
+      }
+    },
+    "player_observability_by_era": {
+      "1": {
+        "tile_meters": 5,
+        "fog_radius_macro_tiles": 3,
+        "reveal_mode": "campfire_plumes_and_scouts",
+        "district_drilldown": false
+      },
+      "2": {
+        "tile_meters": 15,
+        "fog_radius_macro_tiles": 6,
+        "reveal_mode": "barter_bearers_and_ridge_markers",
+        "district_drilldown": false
+      },
+      "3": {
+        "tile_meters": 60,
+        "fog_radius_macro_tiles": 14,
+        "reveal_mode": "caravan_splines_and_envoys",
+        "district_drilldown": false
+      },
+      "4": {
+        "tile_meters": 1000,
+        "fog_radius_macro_tiles": 26,
+        "reveal_mode": "kingdom_borders_and_threat_arcs",
+        "district_drilldown": false
+      },
+      "5": {
+        "tile_meters": 10000,
+        "fog_radius_macro_tiles": 64,
+        "reveal_mode": "continental_atlas_and_embassies",
+        "district_drilldown": true
+      }
+    },
+    "crisis_adaptation_rules": {
+      "max_waived_era_ahead": 1,
+      "require_one_anchor_prereq": true,
+      "per_domain_cooldown_ticks": 6,
+      "waived_unlock_efficiency_penalty": -0.15,
+      "waived_penalty_duration_ticks": 4
+    }
+  },
+  "simulation_equations": {
+    "per_tile_production": {
+      "description": "Per-tick food and resource extraction per controlled macro tile t belonging to society S.",
+      "seasonal_phase_formula": "season_mod(t, tick) = 1.0 + season_amp[t.biome] * sin(2 * PI * (tick % 4) / 4)",
+      "season_amp_by_biome": {
+        "river_floodplain": 0.25,
+        "temperate_woodland": 0.3,
+        "arid_piedmont": 0.25,
+        "grassland_steppe": 0.35,
+        "high_mountain_puna": 0.3,
+        "shallow_lake_wetland": 0.2,
+        "tropical_forest": 0.08,
+        "tropical_savanna": 0.28,
+        "coastal_archipelago": 0.12,
+        "cold_tundra_boreal": 0.45,
+        "hyper_arid_desert": 0.2
+      },
+      "tile_food_yield_formula": "Food(t, S) = base_forage(t) * season_mod(t, tick) * (1 + sum(node_food_mults)) * soil_salinity_mult(t) * labor_alloc(S)",
+      "biome_food_factor": {
+        "river_floodplain": 1.4,
+        "shallow_lake_wetland": 1.35,
+        "temperate_woodland": 1.1,
+        "tropical_savanna": 1.05,
+        "tropical_forest": 0.95,
+        "coastal_archipelago": 1.05,
+        "grassland_steppe": 0.85,
+        "arid_piedmont": 0.75,
+        "high_mountain_puna": 0.65,
+        "cold_tundra_boreal": 0.35,
+        "hyper_arid_desert": 0.15
+      },
+      "era_food_scale": {
+        "1": 1.0,
+        "2": 1.2,
+        "3": 2.5,
+        "4": 8.0,
+        "5": 25.0
+      },
+      "mining_stock_expansion_with_shaft_mining": 0.35,
+      "huayrachina_dung_scrub_smelt_mult_when_no_timber": 0.75
+    },
+    "population_and_carrying_capacity": {
+      "K_base_tile": 35.0,
+      "era_base_birth": {
+        "1": 0.08,
+        "2": 0.14,
+        "3": 0.18,
+        "4": 0.2,
+        "5": 0.22
+      },
+      "density_formula": "density(S) = clamp(population(S) / max(1.0, K(S)), 0.0, 1.0)",
+      "logistic_growth_formula": "dP_dt(S) = r_birth(S) * population(S) * (1 - population(S) / max(10.0, K(S))) - mortality_rate(S) * population(S)"
+    },
+    "deforestation_and_salinization_hysteresis": {
+      "charcoal_deforestation": {
+        "hysteresis_collapse_threshold": 0.25,
+        "hysteresis_recovery_threshold": 0.45,
+        "degraded_regen_mult": 0.2,
+        "node_fuel_burn": {
+          "controlled_fire": 0.4,
+          "pottery_ceramics": 0.8,
+          "brickmaking_and_monuments": 1.1,
+          "bronze_metallurgy": 1.4,
+          "african_iron_metallurgy": 1.6,
+          "iron_smelting": 1.8,
+          "bloomery_wrought_iron": 1.5,
+          "cast_iron_and_blast_furnace": 2.8,
+          "wootz_crucible_steel": 1.9,
+          "glassblowing": 1.4
+        }
+      },
+      "irrigation_salinization": {
+        "hysteresis_collapse_threshold": 0.55,
+        "hysteresis_recovery_threshold": 0.3,
+        "hardpan_leach_mult": 0.25
+      }
+    },
+    "territory_expansion_and_migration": {
+      "era_base_tiles": {
+        "1": 1,
+        "2": 2,
+        "3": 5,
+        "4": 14,
+        "5": 36
+      },
+      "era_tile_growth_scale": {
+        "1": 0,
+        "2": 0.5,
+        "3": 1.2,
+        "4": 3.0,
+        "5": 8.0
+      },
+      "admin_load_update_formula": "admin_load(S, t+1) = clamp(0.88 * admin_load(S, t) + 0.12 * (complexity_score(S) / recordkeeping_capacity(S)), 0.0, 1.5)"
+    },
+    "cross_era_landmark_persistence": {
+      "macro_tile_meters": 10000,
+      "era_grid_specs": {
+        "1": {
+          "grid_w": 24,
+          "grid_h": 24,
+          "tile_m": 5
+        },
+        "2": {
+          "grid_w": 32,
+          "grid_h": 32,
+          "tile_m": 15
+        },
+        "3": {
+          "grid_w": 40,
+          "grid_h": 40,
+          "tile_m": 60
+        },
+        "4": {
+          "grid_w": 48,
+          "grid_h": 48,
+          "tile_m": 1000
+        },
+        "5": {
+          "grid_w": 64,
+          "grid_h": 48,
+          "tile_m": 10000
+        }
+      },
+      "top_k_per_tile_by_era": {
+        "1": 4,
+        "2": 3,
+        "3": 3,
+        "4": 1,
+        "5": 1
+      }
+    }
+  },
+  "quiz_bank_schema": {
+    "version": "1.0.0",
+    "api_fallback_policy": {
+      "rest_summary_base_url": "https://en.wikipedia.org/api/rest_v1/page/summary/",
+      "http_timeout_ms": 2500,
+      "max_retries": 1,
+      "rate_limit_backoff_sec": 60,
+      "cache_storage": "indexeddb_plus_bundled_json",
+      "offline_guarantee": "On 429/5xx/timeout/offline, render bundled section_anchors[].offline_excerpt_markdown + offline_summary + quiz_concepts with an 'Offline Archive Mode' badge and run bundled questions[]; never block node unlocking."
+    },
+    "distractor_rules": {
+      "choices_per_question": 4,
+      "required_archetypes_per_node": [
+        "mechanism",
+        "origin",
+        "consequence"
+      ],
+      "max_length_ratio_to_correct": 1.6,
+      "forbidden_patterns": [
+        "All of the above",
+        "None of the above",
+        "Both A and B"
+      ],
+      "allowed_distractor_categories": [
+        "anachronism",
+        "wrong_region",
+        "mechanism_confusion",
+        "inverted_causality"
+      ]
+    }
+  }
+}

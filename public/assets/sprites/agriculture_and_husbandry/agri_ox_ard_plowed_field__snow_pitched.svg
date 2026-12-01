@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 112" width="128" height="112" data-anchor-x="64" data-anchor-y="78">
+<polygon points="64,46 128,78 64,110 0,78" fill="#6B5538" stroke="#4A3924" stroke-width="0.8"/><line x1="20.5" y1="80.6" x2="69.1" y2="56.2" stroke="#3E2E1C" stroke-width="2.4"/><line x1="29.4" y1="85" x2="78.1" y2="60.7" stroke="#3E2E1C" stroke-width="2.4"/><line x1="38.4" y1="89.5" x2="87" y2="65.2" stroke="#3E2E1C" stroke-width="2.4"/><line x1="47.4" y1="94" x2="96" y2="69.7" stroke="#3E2E1C" stroke-width="2.4"/><line x1="56.3" y1="98.5" x2="105" y2="74.2" stroke="#3E2E1C" stroke-width="2.4"/>
+        <ellipse cx="56" cy="71.8" rx="6.5" ry="4" fill="#9E6234" stroke="#2A1D12" stroke-width="0.8"/>
+        <circle cx="62" cy="69.8" r="2.6" fill="#8B5329"/>
+        <path d="M63,67.8 Q65,64.8 67,66.8" stroke="#EFE7D6" stroke-width="1.2" fill="none"/>
+        <ellipse cx="50" cy="76.8" rx="6" ry="3.8" fill="#7E4C27" stroke="#2A1D12" stroke-width="0.8"/>
+        <line x1="50" y1="76.8" x2="38" y2="82.8" stroke="#5A3F25" stroke-width="1.8"/>
+        <circle cx="37" cy="78.8" r="2.5" fill="#D9A87E"/>
+      
+</svg>
