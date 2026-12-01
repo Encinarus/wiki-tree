@@ -16,6 +16,12 @@ export interface SpriteManifest {
   assets: Record<string, ManifestAssetEntry>;
 }
 
+function resolveAssetUrl(path: string): string {
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}${path.replace(/^\/+/, '')}`;
+}
+
 export class AssetLoader {
   manifest: SpriteManifest | null = null;
   private bitmapCache = new Map<string, HTMLCanvasElement>();
@@ -23,9 +29,16 @@ export class AssetLoader {
   private failedCount = 0;
 
   async init(): Promise<void> {
-    const res = await fetch('/assets/manifest.json');
+    const res = await fetch(resolveAssetUrl('/assets/manifest.json'));
     if (!res.ok) throw new Error(`Failed to fetch manifest.json: ${res.status}`);
-    this.manifest = (await res.json()) as SpriteManifest;
+    const rawManifest = (await res.json()) as SpriteManifest;
+    for (const entry of Object.values(rawManifest.assets)) {
+      entry.base_url = resolveAssetUrl(entry.base_url);
+      for (const [k, v] of Object.entries(entry.variants)) {
+        entry.variants[k] = resolveAssetUrl(v);
+      }
+    }
+    this.manifest = rawManifest;
 
     // Preload P0/common terrain and core sprites upfront cleanly without blocking UI render
     const preloadKeys = Object.keys(this.manifest.assets).slice(0, 48);
