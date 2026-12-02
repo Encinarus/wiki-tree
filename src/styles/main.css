@@ -37,16 +37,18 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: 6px 12px;
+  padding: 6px 12px;
   background: var(--bg-parchment);
   border-bottom: 1px solid var(--border-ink);
 }
 
 .brand-cluster {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  min-width: 0;
 }
 
 .brand-title {
@@ -62,18 +64,22 @@ body {
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .year-readout {
   font-size: 0.8rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .metrics-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  align-items: center;
+  gap: 5px;
 }
 
 .metric-chip {
@@ -83,9 +89,11 @@ body {
   background: var(--bg-panel);
   border: 1px solid var(--border-ink);
   border-radius: 6px;
-  padding: 2px 7px;
-  font-size: 0.76rem;
+  padding: 2px 6px;
+  font-size: 0.74rem;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .metric-chip.warn {
@@ -97,7 +105,7 @@ body {
 .clock-controls {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
 }
 
@@ -110,11 +118,12 @@ body {
   cursor: pointer;
   border: 1px solid var(--border-ink);
   border-radius: 6px;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  padding: 5px 9px;
+  padding: 4px 8px;
   background: var(--bg-panel);
   color: var(--bg-ink);
+  white-space: nowrap;
   transition: background 120ms ease, transform 80ms ease;
 }
 
@@ -198,6 +207,7 @@ body {
 .crisis-banner {
   pointer-events: auto;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -221,7 +231,8 @@ body {
   border-radius: 6px;
   padding: 5px 10px;
   font-size: 0.76rem;
-  max-width: 680px;
+  line-height: 1.35;
+  max-width: min(640px, 100%);
 }
 
 .canvas-floating-bottom {
@@ -306,6 +317,8 @@ body {
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .filter-bar {
@@ -359,9 +372,16 @@ body {
   gap: 6px;
 }
 
+.node-card-head > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+
 .node-title {
   font-weight: 700;
   font-size: 0.84rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .node-tags {
@@ -379,8 +399,22 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   margin-top: 2px;
+}
+
+.node-card-actions small {
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.node-card-actions .primary-btn,
+.node-card-actions .ctrl-btn {
+  padding: 6px 10px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
 }
 
 /* Native <dialog> styling aligned with modern-web-guidance */
@@ -408,18 +442,29 @@ dialog::backdrop {
 
 .dialog-frame {
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
   max-height: 88dvh;
+  overflow: hidden;
+}
+
+.dialog-frame.has-footer {
+  grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
 .dialog-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   padding: 12px 16px;
   background: var(--bg-panel);
   border-bottom: 1px solid var(--border-ink);
+}
+
+.dialog-header > div:first-child {
+  min-width: 0;
+  flex: 1;
 }
 
 .dialog-header h1 {
@@ -430,8 +475,10 @@ dialog::backdrop {
 
 .dialog-header-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .pause-pill {
@@ -441,6 +488,8 @@ dialog::backdrop {
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .reader-body {
@@ -463,8 +512,10 @@ dialog::backdrop {
 
 .wiki-source-bar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 6px;
   margin-bottom: 10px;
   font-size: 0.78rem;
 }
@@ -475,6 +526,8 @@ dialog::backdrop {
   padding: 2px 8px;
   border-radius: 4px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .wiki-content h3 {
@@ -504,8 +557,10 @@ dialog::backdrop {
 
 .quiz-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 6px;
   margin-bottom: 10px;
 }
 
@@ -561,7 +616,9 @@ dialog::backdrop {
 .atlas-content,
 .archetype-grid {
   padding: 14px 16px;
+  min-height: 0;
   overflow-y: auto;
+  overflow-x: auto;
 }
 
 .atlas-table {
@@ -575,6 +632,7 @@ dialog::backdrop {
   padding: 6px 8px;
   border-bottom: 1px solid var(--border-ink);
   text-align: left;
+  vertical-align: top;
 }
 
 .archetype-grid {
@@ -599,6 +657,7 @@ dialog::backdrop {
 
 .seed-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   padding: 12px 16px;
@@ -613,5 +672,29 @@ dialog::backdrop {
   }
   .reader-body {
     grid-template-columns: 1fr;
+    grid-template-rows: minmax(180px, 1fr) minmax(220px, 1fr);
+  }
+  .wiki-article-pane {
+    border-right: none;
+    border-bottom: 1px solid var(--border-ink);
+  }
+}
+
+@media (max-width: 720px) {
+  .hud-topbar {
+    padding: 6px 8px;
+    gap: 5px;
+  }
+  .canvas-floating-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .tile-inspector,
+  .event-ticker {
+    max-width: 100%;
+  }
+  .event-ticker {
+    max-height: 76px;
   }
 }

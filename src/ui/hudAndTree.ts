@@ -139,14 +139,15 @@ export class HudAndTree {
   }
 
   private renderArchetypes(): void {
+    const fmt = (s: string) => s.replace(/_/g, ' ');
     this.archetypeGridEl.innerHTML = this.config.starting_archetypes
       .map((a) => {
         const sel = a.id === this.selectedArchetype ? ' selected' : '';
         return `<button type="button" class="arch-card${sel}" data-arch-id="${a.id}">
           <strong>${a.name}</strong><br/>
-          <small>Biome: <code>${a.primary_biome}</code></small><br/>
-          <small>Guarantees: ${a.guaranteed_local_resources.slice(0, 5).join(', ')}...</small><br/>
-          <small>Locally Blocked: ${a.blocked_local_tracks.join(', ')}</small>
+          <small>Biome: <code>${fmt(a.primary_biome)}</code></small><br/>
+          <small>Guarantees: ${a.guaranteed_local_resources.slice(0, 5).map(fmt).join(', ')}...</small><br/>
+          <small>Locally Blocked: ${a.blocked_local_tracks.map(fmt).join(', ')}</small>
         </button>`;
       })
       .join('');
@@ -194,7 +195,7 @@ export class HudAndTree {
 
     if (eraSpec) {
       const capStr = p.capstoneAchieved ? ' — CAPSTONE ACHIEVED!' : '';
-      this.eraProgressEl.textContent = `Era ${p.era} Goal (${p.eraSustainedTicks}/${eraSpec.advancement_rules.sustained_ticks} ticks)${capStr}: ${eraSpec.advancement_criteria}`;
+      this.eraProgressEl.textContent = `Era ${p.era} Goal (${p.eraSustainedTicks}/${eraSpec.advancement_rules.sustained_ticks} ticks)${capStr}: ${this.humanizeCriteria(eraSpec.advancement_criteria)}`;
     }
 
     this.eventTickerEl.innerHTML = snap.recentEvents
@@ -225,7 +226,7 @@ export class HudAndTree {
     if (flags & 32) features.push('Ore Seams');
     if (flags & 64) features.push('Standing Timber');
     if (flags & 128) features.push('Draft Cattle');
-    const roofNote = wTemp <= 0 || biome === 'cold_tundra_boreal' ? 'snow_pitched roofs' : biome === 'arid_piedmont' || biome === 'hyper_arid_desert' ? 'arid_flat roofs' : biome === 'high_mountain_puna' ? 'highland_stone' : 'biome-adapted roofs';
+    const roofNote = wTemp <= 0 || biome === 'cold_tundra_boreal' ? 'steep snow roofs' : biome === 'arid_piedmont' || biome === 'hyper_arid_desert' ? 'flat arid roofs' : biome === 'high_mountain_puna' ? 'highland stone roofs' : 'biome-adapted roofs';
     this.tileTitleEl.textContent = `Tile (${tx}, ${ty}) — ${biome.replace(/_/g, ' ')}`;
     this.tileDetailEl.textContent = `${owner ? `Controlled by ${owner.name} (Era ${owner.era})` : 'Unclaimed'} · Elev ${elev}m · Winter ${wTemp}°C (${roofNote}) · ${features.join(', ') || 'Wild terrain'}`;
   }
@@ -270,7 +271,10 @@ export class HudAndTree {
               : `Ready (${elig.channel.replace(/_/g, ' ')})`
           : (elig.blockReason ?? 'Locked');
 
-      const btnLabel = elig.unlocked ? 'Re-Read Article' : elig.eligible ? `Read "${primary?.title}" & Unlock` : 'Preview Article';
+      const rawTitle = primary?.title ?? node.name;
+      const shortTitle = rawTitle.length > 24 ? `${rawTitle.slice(0, 23).trimEnd()}…` : rawTitle;
+      const fullBtnTitle = `Read "${rawTitle}" & Unlock`;
+      const btnLabel = elig.unlocked ? 'Re-Read Article' : elig.eligible ? `Read "${shortTitle}" & Unlock` : 'Preview Article';
 
       cards.push(`
         <article class="node-card ${cls}">
@@ -284,7 +288,7 @@ export class HudAndTree {
           <div class="node-reason">${elig.unlocked ? node.simulation_effects.population_and_metrics.slice(0, 2).join(' · ') : (elig.blockReason ?? node.isometric_visual_changes.summary)}</div>
           <div class="node-card-actions">
             <small>Fit: ${elig.ecologicalFit.toFixed(2)}x</small>
-            <button type="button" class="${elig.eligible && !elig.unlocked ? 'primary-btn' : 'ctrl-btn'}" data-action="open-reader" data-node-id="${node.id}">${btnLabel}</button>
+            <button type="button" class="${elig.eligible && !elig.unlocked ? 'primary-btn' : 'ctrl-btn'}" data-action="open-reader" data-node-id="${node.id}" title="${fullBtnTitle.replace(/"/g, '&quot;')}">${btnLabel}</button>
           </div>
         </article>
       `);
@@ -298,6 +302,27 @@ export class HudAndTree {
       this.nodeListEl.innerHTML = html;
       this.nodeListEl.scrollTop = prevScroll;
     }
+  }
+
+  private humanizeCriteria(text: string): string {
+    const known: Record<string, string> = {
+      food_preservation_capable: 'food preservation',
+      sedentary_agriculture_capable: 'sedentary agriculture',
+      craft_and_textile_capable: 'crafts & textiles',
+      urban_water_capable: 'urban water & sanitation',
+      civic_governance_capable: 'civic governance',
+      recordkeeping_capable: 'recordkeeping',
+      early_metallurgy_capable: 'early metallurgy',
+      food_surplus: 'food surplus',
+      health_sanitation: 'sanitation',
+      social_cohesion: 'cohesion',
+      trade_volume: 'trade',
+      admin_load: 'admin load',
+    };
+    return text.replace(/[a-z]+(?:_[a-z]+)+/g, (tok) => {
+      if (known[tok]) return known[tok];
+      return tok.replace(/_capable$/, '').replace(/_/g, ' ');
+    });
   }
 
   private renderAtlas(snap: SimSnapshot): void {

@@ -290,8 +290,9 @@ export class IsoRenderer {
     const rb = snap.renderBuffers;
     const tileW = 64 * this.camera.zoom;
     const tileH = 32 * this.camera.zoom;
-    const spriteW = 128 * this.camera.zoom * 0.52;
-    const spriteH = 112 * this.camera.zoom * 0.52;
+    const spriteW = 128 * this.camera.zoom * 0.5;
+    const spriteH = 112 * this.camera.zoom * 0.5;
+    const anchorYRatio = 78 / 112;
 
     // Frustum culling bounds in tile coordinates
     const corners = [
@@ -366,11 +367,22 @@ export class IsoRenderer {
         const winterTemp = rb.winterTempC[idx];
         const roofMorph = resolveClimateMorphology(biome, winterTemp, elev);
 
-        // Layer 0: Biome Base Tile (sprite or crisp diamond fallback)
+        // Layer 0: Isometric terrain skirt + Biome Base Tile (sprite or crisp diamond fallback)
+        const skirtH = Math.max(4, Math.ceil((Math.max(0, elev) / 450) * 6 * this.camera.zoom + 5 * this.camera.zoom));
+        this.drawTileSkirt(
+          ctx,
+          sx,
+          sy,
+          tileW,
+          tileH,
+          skirtH,
+          visible ? '#2b333d' : '#141b24',
+          visible ? '#1e252e' : '#10161e'
+        );
         const climateVar = roofMorph === 'snow_pitched' ? 'snow_pitched' : undefined;
         const baseSprite = this.assets.getSpriteSync(`biome_tile_${biome}`, climateVar);
         if (baseSprite) {
-          ctx.drawImage(baseSprite, sx - spriteW / 2, sy - spriteH * 0.696, spriteW, spriteH);
+          ctx.drawImage(baseSprite, sx - spriteW / 2 - 0.5, sy - spriteH * anchorYRatio - 0.5, spriteW + 1, spriteH + 1);
         } else {
           this.drawDiamond(ctx, sx, sy, tileW, tileH, BIOME_FALLBACK_FILL[biome], 'rgba(255,255,255,0.08)');
         }
@@ -384,7 +396,7 @@ export class IsoRenderer {
         // Layer 0.5: Hydrology Splines (Rivers, Lakes, Seas)
         if (hasRiver) {
           const rSprite = this.assets.getSpriteSync('hydro_river_channel_spline');
-          if (rSprite) ctx.drawImage(rSprite, sx - spriteW / 2, sy - spriteH * 0.696, spriteW, spriteH);
+          if (rSprite) ctx.drawImage(rSprite, sx - spriteW / 2, sy - spriteH * anchorYRatio, spriteW, spriteH);
         }
 
         // Ownership Territory Border Highlight
@@ -411,23 +423,23 @@ export class IsoRenderer {
           // Agrarian combinatorial cue (ox plowing vs hand hoed)
           if (ownerSoc && (isPlayerTile ? hasOxPlow : ownerUnlocked.has('ox_drawn_plow')) && hasOxen && idx !== ownerSoc.capitalTileIdx) {
             const oxSprite = this.assets.getSpriteSync('agri_ox_ard_plowed_field', roofMorph);
-            if (oxSprite) ctx.drawImage(oxSprite, sx - spriteW / 2, sy - spriteH * 0.696, spriteW, spriteH);
+            if (oxSprite) ctx.drawImage(oxSprite, sx - spriteW / 2, sy - spriteH * anchorYRatio, spriteW, spriteH);
           } else if (isPlayerTile && hasCanals && hasRiver && idx !== snap.player.capitalTileIdx) {
             const cSprite = this.assets.getSpriteSync('agri_river_canal_irrigation', roofMorph);
-            if (cSprite) ctx.drawImage(cSprite, sx - spriteW / 2, sy - spriteH * 0.696, spriteW, spriteH);
+            if (cSprite) ctx.drawImage(cSprite, sx - spriteW / 2, sy - spriteH * anchorYRatio, spriteW, spriteH);
           } else if (isPlayerTile && hasRoads && idx !== snap.player.capitalTileIdx) {
             const rdSprite = this.assets.getSpriteSync('ind_imperial_paved_road_spline');
-            if (rdSprite) ctx.drawImage(rdSprite, sx - spriteW / 2, sy - spriteH * 0.696, spriteW, spriteH);
+            if (rdSprite) ctx.drawImage(rdSprite, sx - spriteW / 2, sy - spriteH * anchorYRatio, spriteW, spriteH);
           }
 
           // Extractive strip mine visual cue
           if (hasOre && (isPlayerTile ? hasStripMine : ownerUnlocked.has('shaft_and_opencast_mining'))) {
             const mSprite = this.assets.getSpriteSync('res_terraced_opencast_mine', roofMorph);
-            if (mSprite) ctx.drawImage(mSprite, sx - spriteW / 2, sy - spriteH * 0.696, spriteW, spriteH);
+            if (mSprite) ctx.drawImage(mSprite, sx - spriteW / 2, sy - spriteH * anchorYRatio, spriteW, spriteH);
           }
         } else if (hasOre) {
           const veinSprite = this.assets.getSpriteSync('res_surface_copper_tin_vein');
-          if (veinSprite) ctx.drawImage(veinSprite, sx - spriteW / 2, sy - spriteH * 0.696, spriteW, spriteH);
+          if (veinSprite) ctx.drawImage(veinSprite, sx - spriteW / 2, sy - spriteH * anchorYRatio, spriteW, spriteH);
         }
 
         // Landmarks on tile (Climate roof morphology overrides applied automatically!)
@@ -439,16 +451,25 @@ export class IsoRenderer {
             const ox = li === 0 ? 0 : 12 * this.camera.zoom;
             const oy = li === 0 ? 0 : -6 * this.camera.zoom;
             if (lmSprite) {
-              ctx.drawImage(lmSprite, sx + ox - spriteW / 2, sy + oy - spriteH * 0.696, spriteW, spriteH);
+              ctx.drawImage(lmSprite, sx + ox - spriteW / 2, sy + oy - spriteH * anchorYRatio, spriteW, spriteH);
             }
           });
           if (tileLandmarks.length > 1) {
-            ctx.fillStyle = 'rgba(24,30,40,0.82)';
-            ctx.fillRect(sx + 10 * this.camera.zoom, sy - 20 * this.camera.zoom, 24, 13);
+            const badgeW = 24;
+            const badgeH = 14;
+            const bx = Math.round(sx + 10 * this.camera.zoom);
+            const by = Math.round(sy - 20 * this.camera.zoom);
+            ctx.save();
+            ctx.fillStyle = 'rgba(24,30,40,0.88)';
+            ctx.beginPath();
+            ctx.roundRect(bx, by, badgeW, badgeH, 4);
+            ctx.fill();
             ctx.fillStyle = '#F4EFE4';
             ctx.font = 'bold 9px system-ui, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(`+${tileLandmarks.length}`, sx + 22 * this.camera.zoom, sy - 10 * this.camera.zoom);
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`+${tileLandmarks.length}`, bx + badgeW / 2, by + badgeH / 2 + 0.5);
+            ctx.restore();
           }
         }
 
@@ -469,7 +490,7 @@ export class IsoRenderer {
             if (boatSprite) {
               const bobX = Math.sin(this.animTimeSec * 1.4 + idx) * 6 * this.camera.zoom;
               const bobY = Math.cos(this.animTimeSec * 2.1 + idx) * 2 * this.camera.zoom;
-              ctx.drawImage(boatSprite, sx + bobX - spriteW / 2, sy + bobY - spriteH * 0.696, spriteW, spriteH);
+              ctx.drawImage(boatSprite, sx + bobX - spriteW / 2, sy + bobY - spriteH * anchorYRatio, spriteW, spriteH);
             }
           }
         }
@@ -490,7 +511,7 @@ export class IsoRenderer {
               const phase = this.animTimeSec * 1.6 + a * 2.1;
               const ax = sx + Math.cos(phase) * 14 * this.camera.zoom;
               const ay = sy + Math.sin(phase) * 7 * this.camera.zoom;
-              ctx.drawImage(sp, ax - spriteW / 2, ay - spriteH * 0.696, spriteW, spriteH);
+              ctx.drawImage(sp, ax - spriteW / 2, ay - spriteH * anchorYRatio, spriteW, spriteH);
             }
           }
         }
@@ -501,15 +522,15 @@ export class IsoRenderer {
             const smoke = this.assets.getSpriteSync('vfx_industrial_smoke_soot_plume');
             if (smoke) {
               const drift = Math.sin(this.animTimeSec * 2.0) * 3;
-              ctx.drawImage(smoke, sx + drift - spriteW / 2, sy - 18 * this.camera.zoom - spriteH * 0.696, spriteW, spriteH);
+              ctx.drawImage(smoke, sx + drift - spriteW / 2, sy - 18 * this.camera.zoom - spriteH * anchorYRatio, spriteW, spriteH);
             }
           }
           if (snap.player.metrics.health_sanitation < 0.45 || snap.player.outbreakTicksRemaining > 0) {
             const miasma = this.assets.getSpriteSync('vfx_sanitation_disease_miasma');
-            if (miasma) ctx.drawImage(miasma, sx - spriteW / 2, sy - 10 * this.camera.zoom - spriteH * 0.696, spriteW, spriteH);
+            if (miasma) ctx.drawImage(miasma, sx - spriteW / 2, sy - 10 * this.camera.zoom - spriteH * anchorYRatio, spriteW, spriteH);
           } else if (snap.player.metrics.food_surplus < 0) {
             const drought = this.assets.getSpriteSync('vfx_drought_famine_withered_overlay');
-            if (drought) ctx.drawImage(drought, sx - spriteW / 2, sy - spriteH * 0.696, spriteW, spriteH);
+            if (drought) ctx.drawImage(drought, sx - spriteW / 2, sy - spriteH * anchorYRatio, spriteW, spriteH);
           }
         }
 
@@ -541,44 +562,131 @@ export class IsoRenderer {
       const [sx1, sy1] = this.tileToScreen(fx, fy, rb.elevation[fromS.capitalTileIdx]);
       const [sx2, sy2] = this.tileToScreen(tx, ty, rb.elevation[toS.capitalTileIdx]);
       ctx.save();
-      ctx.strokeStyle = rt.isMaritime ? 'rgba(92, 198, 224, 0.72)' : 'rgba(235, 185, 72, 0.72)';
-      ctx.lineWidth = 2.0;
+      ctx.strokeStyle = rt.isMaritime ? 'rgba(92, 198, 224, 0.50)' : 'rgba(235, 185, 72, 0.50)';
+      ctx.lineWidth = 1.6;
       ctx.setLineDash([6, 5]);
       ctx.lineDashOffset = -this.animTimeSec * 24;
       ctx.beginPath();
       ctx.moveTo(sx1, sy1);
-      ctx.quadraticCurveTo((sx1 + sx2) / 2, Math.min(sy1, sy2) - 24 * this.camera.zoom, sx2, sy2);
+      ctx.quadraticCurveTo((sx1 + sx2) / 2, Math.min(sy1, sy2) - 18 * this.camera.zoom, sx2, sy2);
       ctx.stroke();
       ctx.restore();
     }
 
-    // Capital Nameplate Badges for Discovered Societies
-    for (const s of snap.societies) {
-      if (!s.discovered) continue;
+    // Capital Nameplate Badges for Discovered Societies (HUD & badge collision avoidance)
+    const overlayRects = this.getOverlayExclusionRects();
+    const placedBadges: Array<{ x: number; y: number; w: number; h: number }> = [];
+    const discoveredSocieties = snap.societies
+      .filter(s => s.discovered)
+      .sort((a, b) => Number(b.isPlayer) - Number(a.isPlayer));
+
+    for (const s of discoveredSocieties) {
       const cx = s.capitalTileIdx % rb.width;
       const cy = Math.floor(s.capitalTileIdx / rb.width);
       const [sx, sy] = this.tileToScreen(cx, cy, rb.elevation[s.capitalTileIdx]);
+      if (sx < 12 || sx > cssW - 12 || sy < 12 || sy > cssH - 12) continue;
+
       ctx.save();
       const label = `${s.isPlayer ? '★ ' : ''}${s.name} (E${s.era})`;
       ctx.font = s.isPlayer ? 'bold 11px system-ui, sans-serif' : '10px system-ui, sans-serif';
-      const tw = ctx.measureText(label).width + 12;
-      const bx = sx - tw / 2;
-      const by = sy - 38 * this.camera.zoom;
-      ctx.fillStyle = s.isPlayer ? 'rgba(20, 42, 74, 0.88)' : 'rgba(26, 28, 34, 0.76)';
+      const tw = Math.ceil(ctx.measureText(label).width) + 14;
+      const bh = 20;
+      const bx = Math.max(8, Math.min(cssW - tw - 8, Math.round(sx - tw / 2)));
+
+      const candidateYs = [
+        Math.round(sy - 38 * this.camera.zoom),
+        Math.round(sy + 18 * this.camera.zoom),
+        Math.round(sy - 60 * this.camera.zoom),
+      ];
+
+      let chosenBy: number | null = null;
+      for (const cyPos of candidateYs) {
+        if (cyPos < 8 || cyPos + bh > cssH - 8) continue;
+        const rect = { x: bx, y: cyPos, w: tw, h: bh };
+        if (overlayRects.some(o => this.rectsOverlap(rect, o))) continue;
+        if (placedBadges.some(p => this.rectsOverlap(rect, p))) continue;
+        chosenBy = cyPos;
+        placedBadges.push(rect);
+        break;
+      }
+
+      if (chosenBy === null) {
+        ctx.restore();
+        continue;
+      }
+
+      ctx.fillStyle = s.isPlayer ? 'rgba(20, 42, 74, 0.90)' : 'rgba(26, 28, 34, 0.80)';
       ctx.strokeStyle = s.isPlayer ? '#FFD166' : 'rgba(255,255,255,0.28)';
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(bx, by, tw, 18, 4);
+      ctx.roundRect(bx, chosenBy, tw, bh, 4);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = s.isPlayer ? '#FFF5D6' : '#E2DDD4';
       ctx.textAlign = 'center';
-      ctx.fillText(label, sx, by + 12.5);
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, bx + tw / 2, chosenBy + bh / 2 + 0.5);
       ctx.restore();
     }
 
     ctx.restore();
     return tilesDrawn;
+  }
+
+  private getOverlayExclusionRects(): Array<{ x: number; y: number; w: number; h: number }> {
+    const canvasRect = this.canvas.getBoundingClientRect();
+    const pad = 6;
+    const ids = ['era-progress-pill', 'crisis-banner', 'tile-inspector', 'event-ticker'];
+    const rects: Array<{ x: number; y: number; w: number; h: number }> = [];
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (!el || el.hidden) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) continue;
+      rects.push({
+        x: r.left - canvasRect.left - pad,
+        y: r.top - canvasRect.top - pad,
+        w: r.width + pad * 2,
+        h: r.height + pad * 2,
+      });
+    }
+    return rects;
+  }
+
+  private rectsOverlap(
+    a: { x: number; y: number; w: number; h: number },
+    b: { x: number; y: number; w: number; h: number }
+  ): boolean {
+    return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  }
+
+  private drawTileSkirt(
+    ctx: CanvasRenderingContext2D,
+    sx: number,
+    sy: number,
+    w: number,
+    h: number,
+    skirtH: number,
+    leftColor: string,
+    rightColor: string
+  ): void {
+    ctx.fillStyle = leftColor;
+    ctx.beginPath();
+    ctx.moveTo(sx - w / 2, sy);
+    ctx.lineTo(sx, sy + h / 2);
+    ctx.lineTo(sx, sy + h / 2 + skirtH);
+    ctx.lineTo(sx - w / 2, sy + skirtH);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = rightColor;
+    ctx.beginPath();
+    ctx.moveTo(sx + w / 2, sy);
+    ctx.lineTo(sx, sy + h / 2);
+    ctx.lineTo(sx, sy + h / 2 + skirtH);
+    ctx.lineTo(sx + w / 2, sy + skirtH);
+    ctx.closePath();
+    ctx.fill();
   }
 
   private approxTileFromScreen(sx: number, sy: number, viewW: number, viewH: number): [number, number] {
