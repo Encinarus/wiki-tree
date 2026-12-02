@@ -377,11 +377,17 @@ body {
   flex: 1;
 }
 
+.node-card-head .count-pill {
+  max-width: 145px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .node-title {
   font-weight: 700;
   font-size: 0.84rem;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .node-tags {

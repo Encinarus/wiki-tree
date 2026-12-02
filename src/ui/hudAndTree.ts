@@ -261,15 +261,21 @@ export class HudAndTree {
               : '';
 
       const primary = node.wikipedia_articles.find(a => a.role === 'primary') ?? node.wikipedia_articles[0];
-      const statusText = elig.unlocked
+      const pillLabel = elig.unlocked
         ? 'Unlocked'
         : elig.eligible
           ? elig.channel === 'neighbor_diffusion'
-            ? `Cultural Exchange (${elig.sourceSocietyName ?? 'Neighbor'})`
+            ? 'Cultural Exchange'
             : elig.needActive
               ? 'URGENT NEED'
-              : `Ready (${elig.channel.replace(/_/g, ' ')})`
-          : (elig.blockReason ?? 'Locked');
+              : 'Ready'
+          : 'Locked';
+
+      const reasonText = elig.unlocked
+        ? this.humanizeCriteria(node.simulation_effects.population_and_metrics.slice(0, 2).join(' · '))
+        : elig.blockReason
+          ? this.humanizeBlockReason(elig.blockReason)
+          : node.isometric_visual_changes.summary;
 
       const rawTitle = primary?.title ?? node.name;
       const shortTitle = rawTitle.length > 24 ? `${rawTitle.slice(0, 23).trimEnd()}…` : rawTitle;
@@ -283,9 +289,9 @@ export class HudAndTree {
               <div class="node-title">${node.name}</div>
               <div class="node-tags">Era ${node.era} · ${node.tree.toUpperCase()} · ${node.trigger_type.toUpperCase()}</div>
             </div>
-            <span class="count-pill">${statusText.split('(')[0].trim()}</span>
+            <span class="count-pill">${pillLabel}</span>
           </div>
-          <div class="node-reason">${elig.unlocked ? node.simulation_effects.population_and_metrics.slice(0, 2).join(' · ') : (elig.blockReason ?? node.isometric_visual_changes.summary)}</div>
+          <div class="node-reason">${reasonText}</div>
           <div class="node-card-actions">
             <small>Fit: ${elig.ecologicalFit.toFixed(2)}x</small>
             <button type="button" class="${elig.eligible && !elig.unlocked ? 'primary-btn' : 'ctrl-btn'}" data-action="open-reader" data-node-id="${node.id}" title="${fullBtnTitle.replace(/"/g, '&quot;')}">${btnLabel}</button>
@@ -302,6 +308,12 @@ export class HudAndTree {
       this.nodeListEl.innerHTML = html;
       this.nodeListEl.scrollTop = prevScroll;
     }
+  }
+
+  private humanizeBlockReason(reason: string): string {
+    const byId = new Map(this.tree.nodes.map(n => [n.id, n.name]));
+    const withNames = reason.replace(/[a-z]+(?:_[a-z]+)+/g, tok => byId.get(tok) ?? tok);
+    return this.humanizeCriteria(withNames);
   }
 
   private humanizeCriteria(text: string): string {

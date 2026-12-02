@@ -204,7 +204,8 @@ export class IsoRenderer {
         this.camera.centerTx = Math.max(0, Math.min(maxW, this.camera.centerTx + dIsoX));
         this.camera.centerTy = Math.max(0, Math.min(maxH, this.camera.centerTy + dIsoY));
       } else {
-        const hit = this.screenToTile(e.offsetX, e.offsetY);
+        const rect = this.canvas.getBoundingClientRect();
+        const hit = this.screenToTile(e.clientX - rect.left, e.clientY - rect.top);
         this.hoveredTileIdx = hit;
       }
     });
@@ -212,7 +213,8 @@ export class IsoRenderer {
     this.canvas.addEventListener('pointerup', (e) => {
       this.isDragging = false;
       if (!this.dragMoved) {
-        const hit = this.screenToTile(e.offsetX, e.offsetY);
+        const rect = this.canvas.getBoundingClientRect();
+        const hit = this.screenToTile(e.clientX - rect.left, e.clientY - rect.top);
         if (hit !== null) {
           this.selectedTileIdx = hit;
           this.onTileClick?.(hit);
@@ -247,13 +249,47 @@ export class IsoRenderer {
     const halfH = 16 * this.camera.zoom;
     const dx = sx - viewW / 2;
     const dy = sy - viewH / 2;
-    const dtx = 0.5 * (dx / halfW + dy / halfH);
-    const dty = 0.5 * (dy / halfH - dx / halfW);
-    const tx = Math.round(this.camera.centerTx + dtx);
-    const ty = Math.round(this.camera.centerTy + dty);
-    const { width, height } = this.snapshot.renderBuffers;
-    if (tx < 0 || ty < 0 || tx >= width || ty >= height) return null;
-    return ty * width + tx;
+    const roughTx = this.camera.centerTx + 0.5 * (dx / halfW + dy / halfH);
+    const roughTy = this.camera.centerTy + 0.5 * (dy / halfH - dx / halfW);
+
+    const rb = this.snapshot.renderBuffers;
+    const minTx = Math.max(0, Math.floor(roughTx) - 5);
+    const maxTx = Math.min(rb.width - 1, Math.ceil(roughTx) + 5);
+    const minTy = Math.max(0, Math.floor(roughTy) - 5);
+    const maxTy = Math.min(rb.height - 1, Math.ceil(roughTy) + 5);
+
+    // Reverse Painter's order: frontmost elevated tile top diamonds win first
+    for (let sum = maxTx + maxTy; sum >= minTx + minTy; sum--) {
+      const txStart = Math.max(minTx, sum - maxTy);
+      const txEnd = Math.min(maxTx, sum - minTy);
+      for (let tx = txStart; tx <= txEnd; tx++) {
+        const ty = sum - tx;
+        const idx = ty * rb.width + tx;
+        const [cx, cy] = this.tileToScreen(tx, ty, rb.elevation[idx]);
+        if (Math.abs(sx - cx) / halfW + Math.abs(sy - cy) / halfH <= 1.0) {
+          return idx;
+        }
+      }
+    }
+
+    // Fallback: match raised terrain side skirts when hovering a cliff edge
+    for (let sum = maxTx + maxTy; sum >= minTx + minTy; sum--) {
+      const txStart = Math.max(minTx, sum - maxTy);
+      const txEnd = Math.min(maxTx, sum - minTy);
+      for (let tx = txStart; tx <= txEnd; tx++) {
+        const ty = sum - tx;
+        const idx = ty * rb.width + tx;
+        const elev = rb.elevation[idx];
+        const [cx, cy] = this.tileToScreen(tx, ty, elev);
+        const skirtH = Math.max(4, Math.ceil((Math.max(0, elev) / 450) * 6 * this.camera.zoom + 5 * this.camera.zoom));
+        const dxTile = Math.abs(sx - cx);
+        if (dxTile <= halfW && sy >= cy && sy <= cy + halfH * (1 - dxTile / halfW) + skirtH) {
+          return idx;
+        }
+      }
+    }
+
+    return null;
   }
 
   private renderFrame(): number {
