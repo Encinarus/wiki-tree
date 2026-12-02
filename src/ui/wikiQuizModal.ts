@@ -191,7 +191,7 @@ export class WikiQuizModal {
         parts.push(
           `<div class="wiki-section-card${hl}" data-section="${this.escapeHtml(sec.section_id)}">` +
             `<h3>${this.escapeHtml(sec.heading)}</h3>` +
-            `<p>${this.escapeHtml(sec.offline_excerpt_markdown)}</p>` +
+            `<p>${this.renderInlineMarkdown(sec.offline_excerpt_markdown)}</p>` +
             `</div>`
         );
       }
@@ -218,7 +218,7 @@ export class WikiQuizModal {
               `</label>`
           )
           .join('');
-        return `<fieldset class="quiz-q" data-qindex="${qi}"><legend>${qi + 1}. ${this.escapeHtml(q.prompt)}</legend>${choicesHtml}</fieldset>`;
+        return `<fieldset class="quiz-q" data-qindex="${qi}" aria-labelledby="quiz-q-title-${qi}"><p id="quiz-q-title-${qi}" class="quiz-q-prompt">${qi + 1}. ${this.escapeHtml(q.prompt)}</p>${choicesHtml}</fieldset>`;
       })
       .join('');
   }
@@ -256,6 +256,12 @@ export class WikiQuizModal {
       this.feedbackEl.className = 'quiz-feedback error';
       this.feedbackEl.textContent = `Score ${score}/${this.activeQuestions.length} (need ${reqPass}). Review the highlighted section on the left — hint for Q${firstMissed?.idx ?? 1}: ${firstMissed?.explanation ?? 'Check the article summary.'}`;
     }
+  }
+
+  private renderInlineMarkdown(str: string): string {
+    return this.escapeHtml(str)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>');
   }
 
   private escapeHtml(str: string): string {

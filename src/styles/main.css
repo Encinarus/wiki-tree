@@ -570,27 +570,34 @@ dialog::backdrop {
 }
 
 .quiz-q {
-  margin-bottom: 12px;
-  padding: 8px 10px;
+  margin: 0 0 12px;
+  padding: 12px 14px;
   border: 1px solid var(--border-ink);
   border-radius: 8px;
   background: var(--bg-panel);
 }
 
-.quiz-q legend {
+.quiz-q-prompt {
+  margin: 0 0 8px;
   font-weight: 700;
-  font-size: 0.82rem;
-  padding: 0 4px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--bg-ink);
 }
 
 .quiz-choice {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
-  margin-top: 6px;
-  font-size: 0.79rem;
-  line-height: 1.35;
+  gap: 8px;
+  margin-top: 7px;
+  font-size: 0.8rem;
+  line-height: 1.4;
   cursor: pointer;
+}
+
+.quiz-choice input[type="radio"] {
+  margin: 3px 0 0;
+  flex-shrink: 0;
 }
 
 .quiz-feedback {
