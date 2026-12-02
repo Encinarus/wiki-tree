@@ -955,9 +955,14 @@
       "branch_group": null,
       "wikipedia_articles": [
         {
+          "title": "Cave painting",
+          "url": "https://en.wikipedia.org/wiki/Cave_painting",
+          "role": "primary"
+        },
+        {
           "title": "Prehistoric painting",
           "url": "https://en.wikipedia.org/wiki/Prehistoric_painting",
-          "role": "primary"
+          "role": "supporting"
         },
         {
           "title": "Burial",
@@ -1656,8 +1661,8 @@
       "branch_group": null,
       "wikipedia_articles": [
         {
-          "title": "History of pottery",
-          "url": "https://en.wikipedia.org/wiki/History_of_pottery",
+          "title": "Pottery",
+          "url": "https://en.wikipedia.org/wiki/Pottery",
           "role": "primary"
         },
         {

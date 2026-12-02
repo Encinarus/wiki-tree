@@ -119,7 +119,7 @@ export class WikiQuizModal {
       const ce = entry.cultural_exchange_question;
       this.activeQuestions.push({
         id: ce.id,
-        section_anchor_ref: 'origin',
+        section_anchor_ref: entry.article_snapshot.section_anchors[0]?.section_id ?? 'lead',
         prompt: ce.prompt,
         choices: [...ce.choices],
         correct_index: ce.correct_index,
@@ -176,22 +176,25 @@ export class WikiQuizModal {
     liveExtract: string | null,
     highlightSectionId: string | null
   ): void {
-    this.modeBadgeEl.textContent = liveExtract ? 'Live Wikipedia REST v1 + Study Sections' : 'Offline Archive Mode';
+    this.modeBadgeEl.textContent = liveExtract ? 'Live Wikipedia REST v1 + Verified Sections' : 'Offline Wikipedia Archive';
+    const canonicalUrl = entry?.article_snapshot.canonical_url ?? node.wikipedia_articles[0]?.url ?? 'https://en.wikipedia.org/';
     const parts: string[] = [];
 
+    const leadHl = highlightSectionId === 'lead' ? ' highlighted' : '';
     if (liveExtract) {
-      parts.push(`<div class="wiki-section-card"><h3>Live Wikipedia Summary</h3><p>${this.escapeHtml(liveExtract)}</p></div>`);
+      parts.push(`<div class="wiki-section-card${leadHl}" data-section="lead"><h3><a href="${this.escapeHtml(canonicalUrl)}" target="_blank" rel="noopener noreferrer">Wikipedia Lead Summary</a></h3>${this.formatParagraphs(liveExtract)}</div>`);
     } else if (entry?.article_snapshot.offline_summary) {
-      parts.push(`<div class="wiki-section-card"><h3>Article Lead Summary</h3><p>${this.escapeHtml(entry.article_snapshot.offline_summary)}</p></div>`);
+      parts.push(`<div class="wiki-section-card${leadHl}" data-section="lead"><h3><a href="${this.escapeHtml(canonicalUrl)}" target="_blank" rel="noopener noreferrer">Wikipedia Lead Summary</a></h3>${this.formatParagraphs(entry.article_snapshot.offline_summary)}</div>`);
     }
 
     if (entry?.article_snapshot.section_anchors) {
       for (const sec of entry.article_snapshot.section_anchors) {
         const hl = highlightSectionId === sec.section_id ? ' highlighted' : '';
+        const secUrl = `${canonicalUrl}#${sec.anchor_slug}`;
         parts.push(
           `<div class="wiki-section-card${hl}" data-section="${this.escapeHtml(sec.section_id)}">` +
-            `<h3>${this.escapeHtml(sec.heading)}</h3>` +
-            `<p>${this.renderInlineMarkdown(sec.offline_excerpt_markdown)}</p>` +
+            `<h3><a href="${this.escapeHtml(secUrl)}" target="_blank" rel="noopener noreferrer">${this.escapeHtml(sec.heading)}</a></h3>` +
+            this.formatParagraphs(sec.offline_excerpt_markdown) +
             `</div>`
         );
       }
@@ -201,9 +204,16 @@ export class WikiQuizModal {
       .map(a => `<a href="${this.escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">${this.escapeHtml(a.title)} (${this.escapeHtml(a.role)})</a>`)
       .join(' · ');
     parts.push(`<p><strong>Related Wikipedia Pages:</strong> ${moreLinks}</p>`);
-    parts.push(`<p><strong>Simulation Effects:</strong> ${this.escapeHtml(node.simulation_effects.population_and_metrics.join(' · '))}</p>`);
+    if (entry?.article_snapshot) {
+      parts.push(`<p class="wiki-attribution">Source: Wikipedia &ldquo;${this.escapeHtml(entry.article_snapshot.title)}&rdquo; (rev ${entry.article_snapshot.revid}) · CC BY-SA 4.0</p>`);
+    }
+    const effectsClean = this.humanizeMetrics(node.simulation_effects.population_and_metrics.join(' · '));
+    parts.push(`<div class="game-effect-card"><strong>In-Game Civilization Effect</strong><p>${this.escapeHtml(effectsClean)}</p></div>`);
 
     this.contentEl.innerHTML = parts.join('');
+    if (highlightSectionId) {
+      this.contentEl.querySelector('.wiki-section-card.highlighted')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   }
 
   private renderQuizForm(): void {
@@ -256,6 +266,19 @@ export class WikiQuizModal {
       this.feedbackEl.className = 'quiz-feedback error';
       this.feedbackEl.textContent = `Score ${score}/${this.activeQuestions.length} (need ${reqPass}). Review the highlighted section on the left — hint for Q${firstMissed?.idx ?? 1}: ${firstMissed?.explanation ?? 'Check the article summary.'}`;
     }
+  }
+
+  private formatParagraphs(text: string): string {
+    const blocks = text.split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
+    return (blocks.length ? blocks : [text]).map(b => `<p>${this.renderInlineMarkdown(b)}</p>`).join('');
+  }
+
+  private humanizeMetrics(text: string): string {
+    return text
+      .replace(/\bhealth_sanitation\b/g, 'sanitation')
+      .replace(/\bsocial_cohesion\b/g, 'cohesion')
+      .replace(/\badmin_load\b/g, 'admin load')
+      .replace(/\bfood_surplus\b/g, 'food surplus');
   }
 
   private renderInlineMarkdown(str: string): string {

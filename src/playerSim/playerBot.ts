@@ -19,6 +19,8 @@ export class PlayerBot {
   private stepCount = 0;
   private nodesUnlockedViaUi = 0;
   private testedWrongRetry = false;
+  private lastModalTitle = '';
+  private modalRetryCount = 0;
   private onStatusChange?: (running: boolean) => void;
 
   constructor(onStatusChange?: (running: boolean) => void) {
@@ -34,6 +36,8 @@ export class PlayerBot {
     this.stepCount = 0;
     this.nodesUnlockedViaUi = 0;
     this.testedWrongRetry = false;
+    this.lastModalTitle = '';
+    this.modalRetryCount = 0;
     this.onStatusChange?.(true);
     this.log('start', 'Built-in DOM PlayerBot started (using real player controls only)');
     this.scheduleNext(350);
@@ -132,7 +136,23 @@ export class PlayerBot {
   }
 
   private async solveOpenQuizViaArticleText(): Promise<void> {
+    const readerDialog = document.getElementById('reader-dialog') as HTMLDialogElement | null;
+    const title = document.getElementById('reader-title')?.textContent ?? '';
+    if (title !== this.lastModalTitle) {
+      this.lastModalTitle = title;
+      this.modalRetryCount = 0;
+    }
+
+    if (this.modalRetryCount >= 3) {
+      this.log('quiz_skip', `Closing ${title} after ${this.modalRetryCount} retries`);
+      document.getElementById('btn-close-reader')?.click();
+      this.modalRetryCount = 0;
+      return;
+    }
+
     const wikiText = (document.getElementById('wiki-content')?.textContent ?? '').toLowerCase();
+    const highlightedText = (document.querySelector('.wiki-section-card.highlighted')?.textContent ?? '').toLowerCase();
+    const feedbackText = (document.getElementById('quiz-feedback')?.textContent ?? '').toLowerCase();
     const fieldsets = Array.from(document.querySelectorAll<HTMLElement>('#quiz-form .quiz-q'));
     if (fieldsets.length === 0) {
       this.anomaly('empty_quiz', 'Quiz dialog opened with 0 questions');
@@ -140,14 +160,29 @@ export class PlayerBot {
       return;
     }
 
-    // Score each choice purely by lexical overlap against the visible Wikipedia article/sections on screen
-    const stop = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'from', 'into', 'across', 'only', 'were', 'was']);
-    const articleWords = new Set(
-      wikiText
+    // Score each choice purely from visible DOM text (unigrams + bigrams + highlighted section / hint)
+    const stop = new Set([
+      'the', 'and', 'for', 'with', 'that', 'this', 'from', 'into', 'across', 'only', 'were', 'was',
+      'have', 'their', 'which', 'when', 'they', 'been', 'also', 'such', 'more', 'than', 'used',
+    ]);
+    const tokenize = (s: string): string[] =>
+      s
+        .toLowerCase()
         .replace(/[^a-z0-9\s]/g, ' ')
         .split(/\s+/)
-        .filter(w => w.length >= 4 && !stop.has(w))
-    );
+        .filter(w => w.length >= 4 && !stop.has(w));
+    const makeBigrams = (ws: string[]): Set<string> => {
+      const b = new Set<string>();
+      for (let i = 0; i < ws.length - 1; i++) b.add(`${ws[i]} ${ws[i + 1]}`);
+      return b;
+    };
+
+    const artTokens = tokenize(wikiText);
+    const artSet = new Set(artTokens);
+    const artBi = makeBigrams(artTokens);
+    const hintTokens = tokenize(`${highlightedText} ${feedbackText}`);
+    const hintSet = new Set(hintTokens);
+    const hintBi = makeBigrams(hintTokens);
 
     const forceWrongFirst = !this.testedWrongRetry && fieldsets.length >= 3;
     if (forceWrongFirst) this.testedWrongRetry = true;
@@ -161,14 +196,16 @@ export class PlayerBot {
       let worstScore = 99999;
 
       for (let ci = 0; ci < spans.length; ci++) {
-        const words = (spans[ci].textContent ?? '')
-          .toLowerCase()
-          .replace(/[^a-z0-9\s]/g, ' ')
-          .split(/\s+/)
-          .filter(w => w.length >= 4 && !stop.has(w));
+        const ws = tokenize(spans[ci].textContent ?? '');
+        const cBi = makeBigrams(ws);
         let score = 0;
-        for (const w of words) {
-          if (articleWords.has(w)) score++;
+        for (const w of new Set(ws)) {
+          if (artSet.has(w)) score += 1;
+          if (hintSet.has(w)) score += 2;
+        }
+        for (const bi of cBi) {
+          if (artBi.has(bi)) score += 2.5;
+          if (hintBi.has(bi)) score += 3;
         }
         if (score > bestScore) {
           bestScore = score;
@@ -185,8 +222,6 @@ export class PlayerBot {
     }
 
     const submitBtn = document.getElementById('btn-submit-quiz') as HTMLButtonElement | null;
-    const readerDialog = document.getElementById('reader-dialog') as HTMLDialogElement | null;
-    const title = document.getElementById('reader-title')?.textContent ?? '';
 
     const t0 = performance.now();
     submitBtn?.click();
@@ -204,8 +239,10 @@ export class PlayerBot {
 
     if (!readerDialog?.open) {
       this.nodesUnlockedViaUi++;
+      this.modalRetryCount = 0;
       this.log('quiz_pass', `Passed quiz & unlocked ${title} (${dt}ms)`);
     } else {
+      this.modalRetryCount++;
       const fb = document.getElementById('quiz-feedback')?.textContent ?? '';
       this.log('quiz_missed', `Retry needed on ${title}: ${fb.slice(0, 80)}`);
     }

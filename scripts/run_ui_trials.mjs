@@ -115,7 +115,8 @@ async function runSingleTrial(page, opts) {
           reason: card.querySelector('.node-reason')?.textContent?.trim() ?? '',
         };
       }, blockedExpectation.nodeId);
-      if (cardInfo && cardInfo.isBlocked && cardInfo.reason.toLowerCase().includes(blockedExpectation.resourceHint)) {
+      const hintPhrase = blockedExpectation.resourceHint.toLowerCase().replace(/_/g, ' ');
+      if (cardInfo && cardInfo.isBlocked && cardInfo.reason.toLowerCase().includes(hintPhrase)) {
         metrics.ecologicalBlockObserved = true;
         metrics.ecologicalBlockDetail = cardInfo.reason;
       } else {
@@ -186,12 +187,15 @@ async function runSingleTrial(page, opts) {
       const t = await page.evaluate(() => window.__WIKITREE_TELEMETRY__);
       if (t?.fps) fpsSamples.push(t.fps);
     }
-    // Stop bot cleanly
+    // Close reader before stopping bot so modal top-layer doesn't intercept HUD click
+    if (await page.locator('#reader-dialog[open]').count()) {
+      await page.click('#btn-close-reader');
+      await sleep(80);
+    }
     const botActive = await page.locator('#btn-toggle-simbot.active').count();
     if (botActive > 0) {
       await page.click('#btn-toggle-simbot');
     }
-    // Close reader if open when stopped
     if (await page.locator('#reader-dialog[open]').count()) {
       await page.click('#btn-close-reader');
     }
